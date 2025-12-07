@@ -1,0 +1,28 @@
+! Basic Device Configuration
+hostname Accra_main_R1
+
+! User Account Security
+no username admin
+username admin privilege 15 secret admin123
+
+! Local Administrator Account
+username localadmin privilege 15 secret localadmin123
+
+! Domain for SSH keys
+ip domain-name gns3.local
+
+! Generate RSA keys (One-line non-interactive version)
+! Note: This command works perfectly without script intervention
+crypto key generate rsa general-keys modulus 1024
+
+! Remote Access Configuration
+line vty 0 4
+ exec-timeout 15 0
+ transport input ssh
+ login local
+! Removed 'exit' here - Python handles this automatically
+
+! SSH Configuration
+ip ssh version 2
+ip ssh authentication-retries 3
+ip ssh time-out 60

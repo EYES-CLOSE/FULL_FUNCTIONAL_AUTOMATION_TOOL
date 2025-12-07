@@ -1,0 +1,13 @@
+app:
+  name: "Network Automation Platform"
+  version: "1.0.0"
+  max_workers: 5
+  timeout: 120
+  
+logging:
+  level: "DEBUG"
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  
+backup:
+  retention_days: 30
+  auto_cleanup: true

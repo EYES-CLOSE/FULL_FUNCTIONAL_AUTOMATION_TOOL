@@ -1,0 +1,18 @@
+devices:
+  # - hostname: Accra-router
+  #   ip:  10.132.133.244
+  #   device_type: cisco_ios
+  #   role: router
+  #   site: Accra
+
+  - hostname: Kumasi-router
+    ip: 10.37.146.200   
+    device_type: cisco_ios
+    role: router
+    site: Kumasi
+
+  - hostname: Tamale-Dist-RTR
+    ip: 10.233.59.102
+    device_type: cisco_ios
+    role: switch 
+    site: Tamale

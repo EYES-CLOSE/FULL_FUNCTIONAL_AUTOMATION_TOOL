@@ -1,0 +1,2010 @@
+
+------------------ show version ------------------
+
+Cisco IOS Software, 3700 Software (C3745-ADVENTERPRISEK9-M), Version 12.4(25d), RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2010 by Cisco Systems, Inc.
+Compiled Wed 18-Aug-10 08:18 by prod_rel_team
+
+ROM: ROMMON Emulation Microcode
+ROM: 3700 Software (C3745-ADVENTERPRISEK9-M), Version 12.4(25d), RELEASE SOFTWARE (fc1)
+
+Accra_main_R1 uptime is 1 hour, 3 minutes
+System returned to ROM by unknown reload cause - suspect boot_data[BOOT_COUNT] 0x0, BOOT_COUNT 0, BOOTDATA 19
+System image file is "tftp://255.255.255.255/unknown"
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+Cisco 3745 (R7000) processor (revision 2.0) with 249856K/12288K bytes of memory.
+Processor board ID FTX0945W0MY
+R7000 CPU at 350MHz, Implementation 39, Rev 2.1, 256KB L2, 512KB L3 Cache
+2 FastEthernet interfaces
+DRAM configuration is 64 bits wide with parity enabled.
+151K bytes of NVRAM.
+
+Configuration register is 0x2102
+
+
+------------------ show running-config ------------------
+
+
+Building configuration...
+
+Current configuration : 1175 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname Accra_main_R1
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 5 <removed>
+!
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+ip cef
+!
+!
+!
+!
+no ip domain lookup
+ip domain name gns3.local
+ip auth-proxy max-nodata-conns 3
+ip admission max-nodata-conns 3
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+username localadmin privilege 15 secret 5 <removed>
+username admin privilege 15 secret 5 <removed>
+!
+!
+ip tcp synwait-time 5
+ip ssh time-out 60
+ip ssh version 2
+! 
+!
+!
+!
+!
+interface FastEthernet0/0
+ description Management Interface
+ ip address 10.37.146.200 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+no cdp log mismatch duplex
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ exec-timeout 15 0
+ login local
+ transport input ssh
+!
+!
+end
+
+
+------------------ show stacks ------------------
+
+
+Minimum process stacks:
+ Free/Size   Name
+ 5128/6000   Clock Update Proc
+ 5472/6000   Inspect Init Msg
+ 5420/6000   SPAN Subsystem
+ 2468/3000   allegro libretto init
+ 2788/12000  Init
+59216/60000  script background loader
+ 5264/6000   RADIUS INITCONFIG
+ 2104/3000   Rom Random Update Process
+ 8448/12000  SSH Process
+
+Interrupt level stacks:
+Level    Called Unused/Size  Name
+  1       17365   7736/9000  Network interfaces
+  2        6639   8568/9000  DMA/Timer Interrupt
+  3           0   9000/9000  PA Management Int Handler
+  4         386   8600/9000  Console Uart
+  5           0   9000/9000  External Interrupt
+  7      957889   8560/9000  NMI Interrupt Handler
+
+Invalid boot_data=0xB6001780
+
+
+------------------ show interfaces ------------------
+
+
+FastEthernet0/0 is up, line protocol is up 
+  Hardware is Gt96k FE, address is c402.0663.0000 (bia c402.0663.0000)
+  Description: Management Interface
+  Internet address is 10.37.146.200/24
+  MTU 1500 bytes, BW 10000 Kbit/sec, DLY 1000 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Half-duplex, 10Mb/s, 100BaseTX/FX
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input 00:00:00, output 00:00:00, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue: 0/40 (size/max)
+  5 minute input rate 0 bits/sec, 1 packets/sec
+  5 minute output rate 1000 bits/sec, 1 packets/sec
+     6639 packets input, 496293 bytes
+     Received 1378 broadcasts, 0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 watchdog
+     0 input packets with dribble condition detected
+     6419 packets output, 571844 bytes, 0 underruns
+     0 output errors, 0 collisions, 0 interface resets
+     0 unknown protocol drops
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out
+FastEthernet0/1 is administratively down, line protocol is down 
+  Hardware is Gt96k FE, address is c402.0663.0001 (bia c402.0663.0001)
+  MTU 1500 bytes, BW 10000 Kbit/sec, DLY 1000 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Half-duplex, 10Mb/s, 100BaseTX/FX
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input never, output never, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue: 0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     0 packets input, 0 bytes
+     Received 0 broadcasts, 0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 watchdog
+     0 input packets with dribble condition detected
+     0 packets output, 0 bytes, 0 underruns
+     0 output errors, 0 collisions, 0 interface resets
+     0 unknown protocol drops
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out
+
+------------------ show redundancy history ------------------
+
+390 client added: RF_INTERNAL_MSG(0) seq=0
+390 client added: RF_LAST_CLIENT(65000) seq=330
+390 client added: CHKPT RF(25) seq=69
+401 client added: History RF Client(35) seq=185
+402 client added: IKE RF Client(135) seq=281
+402 client added: IPSEC RF Client(136) seq=282
+403 client added: SNMP RF Client(34) seq=178
+405 *my state = INITIALIZATION(2) *peer state = DISABLED(1)
+405 RF_PROG_INITIALIZATION(100) RF_INTERNAL_MSG(0) op=0 rc=11
+405 RF_PROG_INITIALIZATION(100) CHKPT RF(25) op=0 rc=11
+405 RF_PROG_INITIALIZATION(100) SNMP RF Client(34) op=0 rc=11
+405 RF_PROG_INITIALIZATION(100) History RF Client(35) op=0 rc=11
+405 RF_PROG_INITIALIZATION(100) IKE RF Client(135) op=0 rc=11
+405 RF_PROG_INITIALIZATION(100) IPSEC RF Client(136) op=0 rc=11
+405 RF_PROG_INITIALIZATION(100) RF_LAST_CLIENT(65000) op=0 rc=11
+405 *my state = NEGOTIATION(3) peer state = DISABLED(1)
+660 client added: FH COMMON RF CLIENT(70) seq=208
+716 Configuration parsing complete
+745 System initialization complete
+750 RF_STATUS_PEER_PRESENCE(400) op=0 rc=0
+751 RF_STATUS_PEER_COMM(401) op=0 rc=0
+754 RF_EVENT_GO_ACTIVE(512) op=0 rc=0
+754 *my state = ACTIVE-FAST(9) peer state = DISABLED(1)
+754 RF_STATUS_MAINTENANCE_ENABLE(403) CHKPT RF(25) op=0 rc=0
+754 RF_STATUS_MAINTENANCE_ENABLE(403) SNMP RF Client(34) op=0 rc=0
+754 RF_STATUS_MAINTENANCE_ENABLE(403) IKE RF Client(135) op=0 rc=0
+754 RF_STATUS_MAINTENANCE_ENABLE(403) IPSEC RF Client(136) op=0 rc=0
+754 RF_PROG_ACTIVE_FAST(200) RF_INTERNAL_MSG(0) op=0 rc=11
+754 RF_PROG_ACTIVE_FAST(200) CHKPT RF(25) op=0 rc=11
+754 RF_PROG_ACTIVE_FAST(200) SNMP RF Client(34) op=0 rc=11
+754 RF_PROG_ACTIVE_FAST(200) History RF Client(35) op=0 rc=11
+754 RF_PROG_ACTIVE_FAST(200) FH COMMON RF CLIENT(70) op=0 rc=11
+754 RF_PROG_ACTIVE_FAST(200) IKE RF Client(135) op=0 rc=11
+754 RF_PROG_ACTIVE_FAST(200) IPSEC RF Client(136) op=0 rc=11
+754 RF_PROG_ACTIVE_FAST(200) RF_LAST_CLIENT(65000) op=0 rc=11
+754 *my state = ACTIVE-DRAIN(10) peer state = DISABLED(1)
+754 RF_PROG_ACTIVE_DRAIN(201) RF_INTERNAL_MSG(0) op=0 rc=11
+754 RF_PROG_ACTIVE_DRAIN(201) CHKPT RF(25) op=0 rc=11
+754 RF_PROG_ACTIVE_DRAIN(201) SNMP RF Client(34) op=0 rc=11
+754 RF_PROG_ACTIVE_DRAIN(201) History RF Client(35) op=0 rc=11
+754 RF_PROG_ACTIVE_DRAIN(201) FH COMMON RF CLIENT(70) op=0 rc=11
+754 RF_PROG_ACTIVE_DRAIN(201) IKE RF Client(135) op=0 rc=11
+754 RF_PROG_ACTIVE_DRAIN(201) IPSEC RF Client(136) op=0 rc=11
+754 RF_PROG_ACTIVE_DRAIN(201) RF_LAST_CLIENT(65000) op=0 rc=11
+754 *my state = ACTIVE_PRECONFIG(11) peer state = DISABLED(1)
+754 RF_PROG_ACTIVE_PRECONFIG(202) RF_INTERNAL_MSG(0) op=0 rc=11
+754 RF_PROG_ACTIVE_PRECONFIG(202) CHKPT RF(25) op=0 rc=11
+754 RF_PROG_ACTIVE_PRECONFIG(202) SNMP RF Client(34) op=0 rc=11
+754 RF_PROG_ACTIVE_PRECONFIG(202) History RF Client(35) op=0 rc=11
+754 RF_PROG_ACTIVE_PRECONFIG(202) FH COMMON RF CLIENT(70) op=0 rc=11
+754 RF_PROG_ACTIVE_PRECONFIG(202) IKE RF Client(135) op=0 rc=11
+754 RF_PROG_ACTIVE_PRECONFIG(202) IPSEC RF Client(136) op=0 rc=11
+754 RF_PROG_ACTIVE_PRECONFIG(202) RF_LAST_CLIENT(65000) op=0 rc=11
+754 *my state = ACTIVE_POSTCONFIG(12) peer state = DISABLED(1)
+754 RF_PROG_ACTIVE_POSTCONFIG(203) RF_INTERNAL_MSG(0) op=0 rc=11
+754 RF_PROG_ACTIVE_POSTCONFIG(203) CHKPT RF(25) op=0 rc=11
+754 RF_PROG_ACTIVE_POSTCONFIG(203) SNMP RF Client(34) op=0 rc=11
+754 RF_PROG_ACTIVE_POSTCONFIG(203) History RF Client(35) op=0 rc=11
+754 RF_PROG_ACTIVE_POSTCONFIG(203) FH COMMON RF CLIENT(70) op=0 rc=11
+754 RF_PROG_ACTIVE_POSTCONFIG(203) IKE RF Client(135) op=0 rc=11
+754 RF_PROG_ACTIVE_POSTCONFIG(203) IPSEC RF Client(136) op=0 rc=11
+754 RF_PROG_ACTIVE_POSTCONFIG(203) RF_LAST_CLIENT(65000) op=0 rc=11
+754 *my state = ACTIVE(13) peer state = DISABLED(1)
+754 RF_PROG_ACTIVE(204) RF_INTERNAL_MSG(0) op=0 rc=11
+754 RF_PROG_ACTIVE(204) CHKPT RF(25) op=0 rc=11
+754 RF_PROG_ACTIVE(204) SNMP RF Client(34) op=0 rc=11
+754 RF_PROG_ACTIVE(204) History RF Client(35) op=0 rc=11
+754 RF_PROG_ACTIVE(204) FH COMMON RF CLIENT(70) op=0 rc=11
+754 RF_PROG_ACTIVE(204) IKE RF Client(135) op=0 rc=11
+754 RF_PROG_ACTIVE(204) IPSEC RF Client(136) op=0 rc=11
+754 RF_PROG_ACTIVE(204) RF_LAST_CLIENT(65000) op=0 rc=11
+
+
+
+------------------ show controllers ------------------
+
+
+Interface FastEthernet0/0
+Hardware is GT96K FE ADDR: 65743538, FASTSEND: 60668C48, MCI_INDEX: 0
+DIST ROUTE ENABLED: 0Route Cache Flag: 11
+GPIO 2 CONF= 0 GPIO 2 IO= 0  CIU arbit = 80000000 
+ PHY add register = 0x0  PHY data register = 0x8000000 
+ Port Conf Reg= 0x80 ENABLE HT8K HMOD0 
+ Port Conf Ex Reg= 0x4CD00 
+TX1:1 RXPRI=DE(00) ~FLCNTL ~FLNKP MFL64KB FE 
+Port Com Reg= 0x0
+ Port Status Reg= 0xF 100MB FDPX FCTL DIS LNK UP ~PAUSED TX oFF 
+ Serial Param Reg= 0x0  Hash table pointer= 0xF5A5B60 
+Source ADDR L= 0x0 Source ADDR H= 0x0 
+SDMA conf reg= 0x223C RETX 15 RX BE TX BE FRINT BSIZE 4 
+SDMA com reg= 0x1010080 SRT TXL STP TXH EN RX 
+IMASK= 0x90003DCD ICause= 0x0 
+Serial 0 mask 30000F3Serial 0 cause 0
+IpDiffservP0L= 0x0 IpDiffservP0H= 0x0 IpDiffservP1L= 0x0 IpDiffservP1H= 0x0 
+ IP VLAN TAG PRI= 0x0  IP VLAN TAG PRI= 0x0 
+ First rxd Q0= 0xF5E5EF0  Curr rxd Q0= 0xF5E5EF0 
+ First rxd Q1= 0xF5E6040  Curr rxd Q1= 0xF5E6040 
+ First rxd Q2= 0xF5E64A0  Curr rxd Q2= 0xF5E64A0 
+ First rxd Q3= 0xF5E6900  Curr rxd Q3= 0xF5E6900 
+ First txd Q0= 0xF5E6E60  First txd Q1= 0xF5E75A0 
+gt96kfe_instance=0x65744600, registers=0x24084800
+RxRing entries=64, tx ring entries=128
+       RxR0=0x F5E5BE0, RxR1=0x F5E6040, RxR2=0x F5E64A0, RxR3=0x F5E6900 
+Malloc RxR0=0x4F5E5BE0, RxR1=0x4F5E6040, RxR2=0x4F5E64A0, RxR3=0x4F5E6900 
+SDOW RxR0=0x65744BAC, RxR1=0x65744CE0, RxR2=0x65744E14, RxR3=0x65744F48 
+HEAD RxR0=0x31, RxR1=0x0, RxR2=0x0, RxR3=0x0 
+TAIL RxR0=0x0, RxR1=0x0, RxR2=0x0, RxR30x0 
+
+tx_limited=0(128)
+TxR0=0x F5E6D60, TxR1=0x F5E75A0 
+COUNT TxR0=0xE, TxR1=0x0
+Head TxR0=0x10, TxR1=0x0 Tail TxR0=0x1E, TxR1=0x0
+
+ PHY registers:
+  Register 0x00:   1000  782C  0040  61D4  01E1  41E1  0000  0000
+  Register 0x08:   0000  0000  0000  0000  0000  0000  0000  0000
+  Register 0x10:   0000  0000  0000  0000  0000  0000  0000  0000
+  Register 0x18:   0000  0000  0000  0000  0000  0000  0000
+Bytes_recvd 495511 Bytes_sent 564208 Frames_recvd 6627 Frames_sent 6391
+total_bytes_RX 0 Total_frames_RX 0 Bcast_frames_recvd 0
+Mcast_frames_RX 0 CRC_err 0 Ovr_sized_frames 0
+Fragments 0 Jabber 0 collision 0
+Late_collision 0 64B frame 0; 65_127B_frames 0
+128_255B_frames 0 256_511B_frames 0 512_1023B_frames 0
+1023_maxB_frames 0 Rx_error 0 Dropped_frames 0
+Mcast_frames_tx 0 Bcast_frames_tx 0 Sml_frame_recvd 0
+
+
+ Software MAC address filter(hash:length/addr/mask/hits):
+  0x00:  0  ffff.ffff.ffff  0000.0000.0000         0
+  0x06:  0  c402.0663.0000  0000.0000.0000         0
+  0xC0:  0  0100.0ccc.cccc  0000.0000.0000         0
+
+======= Driver Counters =======
+Number of Transmitter Hang =  0 
+tx_more_col_err=  0 tx_one_col_err=  0 
+tx_exc_collision_err=  0 tx_late_collision_err=  0 
+tx_underrun_err=  0 tx_error_intr=  0 
+rx_soft_overflow_err=  0  rx_overflow_err= 0 
+
+Interface FastEthernet0/1
+Hardware is GT96K FE ADDR: 65750810, FASTSEND: 60668C48, MCI_INDEX: 0
+DIST ROUTE ENABLED: 0Route Cache Flag: 11
+GPIO 2 CONF= 0 GPIO 2 IO= 0  CIU arbit = 80000000 
+ PHY add register = 0x0  PHY data register = 0x8000000 
+ Port Conf Reg= 0x0 DISABLE HT8K HMOD0 
+ Port Conf Ex Reg= 0x4CD00 
+TX1:1 RXPRI=DE(00) ~FLCNTL ~FLNKP MFL64KB FE 
+Port Com Reg= 0x0
+ Port Status Reg= 0xF 100MB FDPX FCTL DIS LNK UP ~PAUSED TX oFF 
+ Serial Param Reg= 0x0  Hash table pointer= 0xF6B7E20 
+Source ADDR L= 0x0 Source ADDR H= 0x0 
+SDMA conf reg= 0x223C RETX 15 RX BE TX BE FRINT BSIZE 4 
+SDMA com reg= 0x30000 STP TXL STP TXH 
+IMASK= 0x90003DCD ICause= 0x0 
+Serial 0 mask 30000F3Serial 0 cause 0
+IpDiffservP0L= 0x0 IpDiffservP0H= 0x0 IpDiffservP1L= 0x0 IpDiffservP1H= 0x0 
+ IP VLAN TAG PRI= 0x0  IP VLAN TAG PRI= 0x0 
+ First rxd Q0= 0xF6F7EA0  Curr rxd Q0= 0xF6F7EA0 
+ First rxd Q1= 0xF6F8300  Curr rxd Q1= 0xF6F8300 
+ First rxd Q2= 0xF6F8760  Curr rxd Q2= 0xF6F8760 
+ First rxd Q3= 0xF6F8BC0  Curr rxd Q3= 0xF6F8BC0 
+ First txd Q0= 0xF6F9020  First txd Q1= 0xF6F9860 
+gt96kfe_instance=0x657518D8, registers=0x24088800
+RxRing entries=64, tx ring entries=128
+       RxR0=0x F6F7EA0, RxR1=0x F6F8300, RxR2=0x F6F8760, RxR3=0x F6F8BC0 
+Malloc RxR0=0x4F6F7EA0, RxR1=0x4F6F8300, RxR2=0x4F6F8760, RxR3=0x4F6F8BC0 
+SDOW RxR0=0x65751DEC, RxR1=0x65751F20, RxR2=0x65752054, RxR3=0x65752188 
+HEAD RxR0=0x0, RxR1=0x0, RxR2=0x0, RxR3=0x0 
+TAIL RxR0=0x0, RxR1=0x0, RxR2=0x0, RxR30x0 
+
+tx_limited=0(128)
+TxR0=0x F6F9020, TxR1=0x F6F9860 
+COUNT TxR0=0x0, TxR1=0x0
+Head TxR0=0x0, TxR1=0x0 Tail TxR0=0x0, TxR1=0x0
+
+ PHY registers:
+  Register 0x00:   1400  782C  0040  61D4  01E1  41E1  0000  0000
+  Register 0x08:   0000  0000  0000  0000  0000  0000  0000  0000
+  Register 0x10:   0000  0000  0000  0000  0000  0000  0000  0000
+  Register 0x18:   0000  0000  0000  0000  0000  0000  0000
+Bytes_recvd 0 Bytes_sent 0 Frames_recvd 0 Frames_sent 0
+total_bytes_RX 0 Total_frames_RX 0 Bcast_frames_recvd 0
+Mcast_frames_RX 0 CRC_err 0 Ovr_sized_frames 0
+Fragments 0 Jabber 0 collision 0
+Late_collision 0 64B frame 0; 65_127B_frames 0
+128_255B_frames 0 256_511B_frames 0 512_1023B_frames 0
+1023_maxB_frames 0 Rx_error 0 Dropped_frames 0
+Mcast_frames_tx 0 Bcast_frames_tx 0 Sml_frame_recvd 0
+
+
+ Software MAC address filter(hash:length/addr/mask/hits):
+  0x00:  0  ffff.ffff.ffff  0000.0000.0000         0
+  0x07:  0  c402.0663.0001  0000.0000.0000         0
+  0xC0:  0  0100.0ccc.cccc  0000.0000.0000         0
+
+======= Driver Counters =======
+Number of Transmitter Hang =  0 
+tx_more_col_err=  0 tx_one_col_err=  0 
+tx_exc_collision_err=  0 tx_late_collision_err=  0 
+tx_underrun_err=  0 tx_error_intr=  0 
+rx_soft_overflow_err=  0  rx_overflow_err= 0 
+
+
+------------------ show user ------------------
+
+
+    Line       User       Host(s)              Idle       Location
+   0 con 0                idle                 01:01:43   
+*162 vty 0     admin      idle                 00:00:00 10.37.146.9
+
+  Interface    User               Mode         Idle     Peer Address
+
+
+------------------ show data-corruption ------------------
+
+
+No data inconsistency errors have been recorded.
+
+
+------------------ show file systems ------------------
+
+
+File Systems:
+
+     Size(b)     Free(b)      Type  Flags  Prefixes
+           -           -    opaque     rw   archive:
+           -           -    opaque     rw   system:
+      155640      152405     nvram     rw   nvram:
+           -           -    opaque     rw   null:
+           -           -   network     rw   tftp:
+*          -           -     flash     rw   flash:
+           -           -     flash     rw   slot0:
+           -           -    opaque     wo   syslog:
+           -           -    opaque     rw   xmodem:
+           -           -    opaque     rw   ymodem:
+           -           -   network     rw   rcp:
+           -           -   network     rw   pram:
+           -           -   network     rw   ftp:
+           -           -   network     rw   http:
+           -           -   network     rw   scp:
+           -           -   network     rw   https:
+           -           -    opaque     ro   cns:
+
+
+------------------ dir nvram: ------------------
+
+
+Directory of nvram:/
+
+  147  -rw-        1245                    <no date>  startup-config
+  148  ----        1938                    <no date>  private-config
+
+155640 bytes total (152405 bytes free)
+
+------------------ show memory statistics ------------------
+
+
+                Head    Total(b)     Used(b)     Free(b)   Lowest(b)  Largest(b)
+Processor   64ED9B20   173171936    14589724   158582212   154178252   154095428
+      I/O   4F400000    12582912     4124648     8458264     8458264     8458236
+
+------------------ show process memory ------------------
+
+
+Processor Pool Total:  173171936 Used:   14588640 Free:  158583296
+      I/O Pool Total:   12582912 Used:    4124640 Free:    8458272
+
+ PID TTY  Allocated      Freed    Holding    Getbufs    Retbufs Process
+   0   0   28880552    7030620   15399032          0          0 *Init*          
+   0   0      12052     599580      12052          0          0 *Sched*         
+   0   0    1954412    6388428     102648     178568     178568 *Dead*          
+   0   0          0          0     425476          0          0 *MallocLite*    
+   1   0       6224          0      13196          0          0 Chunk Manager   
+   2   0        196        196       3972          0          0 Load Meter      
+   3   0          0          0       6972          0          0 chkpt message ha
+   4   0      65588          0      90560          0          0 EDDRI_MAIN      
+   5   0       3100          0      10072          0          0 Check heaps     
+   6   0          0          0       6972          0          0 Pool Manager    
+   7   0        196        196       6972          0          0 Timers          
+   8   0          0          0       6972          0          0 IPC Dynamic Cach
+   9   0          0          0       6972          0          0 IPC Zone Manager
+  10   0          0          0       6972          0          0 IPC Periodic Tim
+  11   0          0          0       6972          0          0 IPC Deferred Por
+  12   0        744          0       7716          0          0 IPC Seat Manager
+  13   0          0          0       6972          0          0 IPC BackPressure
+  14   0          0          0      12972          0          0 OIR Handler     
+  15   0          0          0      24972          0          0 Crash writer    
+  16   0        196        196       6972          0          0 Environmental mo
+  17   0        236          0       7208          0          0 ARP Input       
+  18   0        196        196       6972          0          0 ATM Idle Timer  
+  19   0        196        196       6972          0          0 AAA high-capacit
+  20   0          0          0       6972          0          0 AAA_SERVER_DEADT
+  21   0          0          0      12972          0          0 Policy Manager  
+  22   0        196        196       6972          0          0 DDR Timers      
+  23   0       2804          0       9776          0          0 Entity MIB API  
+  24   0     256900          0     266776     113400          0 EEM ED Syslog   
+  25   0          0          0       6972          0          0 HC Counter Timer
+  26   0        196        196       6972          0          0 Serial Backgroun
+  27   0          0          0       6972          0          0 RO Notify Timers
+  28   0        196        196       6972          0          0 SMART           
+  29   0        252        252       6972          0          0 GraphIt         
+  30   0        196        196      12972          0          0 Dialer event    
+  31   0          0          0       6972          0          0 SERIAL A'detect 
+  32   0        196        196      12972          0          0 XML Proxy Client
+  33   0          0          0       6972          0          0 Inode Table Dest
+  34   0          0          0       6972          0          0 Critical Bkgnd  
+  35   0      42248        496      33808          0          0 Net Background  
+  36   0        712        456      13228          0          0 IDB Work        
+  37   0          0          0      12972          0          0 Logger          
+  38   0      13324        288       7096          0          0 TTY Background  
+  39   0          0          0       9972          0          0 Per-Second Jobs 
+  40   0      55196      54740       9512          0          0 crypto sw pk pro
+  41   0          0          0       6972          0          0 IKE HA Mgr      
+  42   0          0          0       6972          0          0 IPSEC HA Mgr    
+  43   0      43716          0      29712          0          0 rf task         
+  44   0          0          0       6972          0          0 Net Input       
+  45   0        196        196       6972          0          0 Compute load avg
+  46   0          0          0       6972          0          0 Per-minute Jobs 
+  47   0          0          0       6972          0          0 AggMgr Process  
+  48   0          0          0       6972          0          0 Transport Port A
+  49   0          0          0       3972          0          0 dev_device_inser
+  50   0          0          0       3972          0          0 dev_device_remov
+  51   0      11628          0      18600          0          0 mxt5100         
+  52   0          0          0      12972          0          0 sal_dpc_process 
+  53   0          0          0       6972          0          0 ARL Table Manage
+  54   0        196        196       6972          0          0 ESWILPPM        
+  55   0        196        196       3972          0          0 Eswilp Storm Con
+  56   0        196        196       6972          0          0 Netclock Backgro
+  57   0        196        196       6972          0          0 SM Monitor      
+  58   0      29048        196      35824          0          0 VNM DSPRM MAIN  
+  59   0          0          0       6972          0          0 DSPFARM DSP READ
+  60   0        196        196       6972          0          0 FLEX DNLD MAIN  
+  61   0          0          0       6972          0          0 HDV background  
+  62   0          0          0       6972          0          0 RF_INTERDEV_DELA
+  63   0          0          0      24972          0          0 RF_INTERDEV_SCTP
+  64   0        196        196       6972          0          0 Ether-Switch RBC
+  65   0          0          0      12972          0          0 AAL2CPS TIMER_CU
+  66   0          0          0       6972          0          0 IGMP Snooping Pr
+  67   0          0          0       6972          0          0 IGMP Snooping Re
+  68   0        196        196       6972          0          0 Call Management 
+  69   0          0          0      24972          0          0 RF_INTERDEV_SCTP
+  70   0        196        196       9972          0          0 Dot11 auth Dot1x
+  71   0          0          0       6972          0          0 Dot11 Mac Auth  
+  72   0        196        196       6972          0          0 dot1x           
+  73   0       2444        196       9220          0          0 DTP Protocol    
+  74   0        196        196       6972          0          0 PI MATM Aging Pr
+  75   0        196        196       6972          0          0 EtherChnl       
+  76   0        196        196       6972          0          0 AAA Server      
+  77   0          0          0       6972          0          0 AAA ACCT Proc   
+  78   0          0          0       6972          0          0 ACCT Periodic Pr
+  79   0        196        196       6972          0          0 AAA Dictionary R
+  80   0        696        196       7472          0          0 CDP Protocol    
+  81   0     212100      43632      14184          0          0 IP Input        
+  82   0          0          0       6972          0          0 ICMP event handl
+  83   0        196        196       6972          0          0 TurboACL        
+  84   0        196        196       6972          0          0 TurboACL chunk  
+  85   0       5248        196      12024          0          0 MOP Protocols   
+  86   0        424        424      12972          0          0 PPP Hooks       
+  87   0       6144      10400      15056          0          0 Exec            
+  88   0          0          0      12972          0          0 SSS Manager     
+  89   0          0          0      12972          0          0 SSS Test Client 
+  90   0          0          0       6972          0          0 SSS Feature Mana
+  91   0          0          0       6972          0          0 SSS Feature Time
+  92   0          0          0      12972          0          0 VPDN call manage
+  93   0          0          0      13032          0          0 L2X Socket proce
+  94   0          0          0      12972          0          0 L2X SSS manager 
+  95   0        196        196      12972          0          0 L2TP mgmt daemon
+  96   0          0          0       6972          0          0 X.25 Encaps Mana
+  97   0        196        196       9972          0          0 EAPoUDP Process 
+  98   0        196        196       9972          0          0 IP Host Track Pr
+  99   0          0          0       6972          0          0 IPv6 RIB Redistr
+ 100   0        196        196      12972          0          0 KRB5 AAA        
+ 101   0          0          0       6972          0          0 IP Traceroute   
+ 102   0        196        196      12972          0          0 PPP IP Route    
+ 103   0        196        196      12972          0          0 PPP IPCP        
+ 104   0         76          0      10048          0          0 IP Background   
+ 105   0        164          0      10136          0          0 IP RIB Update   
+ 106   0          0          0       6996          0          0 SNMP Timers     
+ 107   0          0          0       6972          0          0 Asy FS Helper   
+ 108   0      74116          0      74116          0          0 CEF process     
+ 109   0          0          0       6972          0          0 Socket Timers   
+ 110   0          0       1212      12972          0          0 TCP Timer       
+ 111   0     579812     163620      14516          0          0 TCP Protocols   
+ 112   0          0          0      24972          0          0 COPS            
+ 113   0        492        156       7464          0          0 L2MM            
+ 114   0          0          0       6972          0          0 MRD             
+ 115   0          0          0       6972          0          0 IGMPSN          
+ 116   0        196        196       6972          0          0 RLM groups Proce
+ 117   0      10540        196      17316          0          0 DDP             
+ 118   0      10248        196      17024          0          0 SCTP Main Proces
+ 119   0          0          0       6972          0          0 IUA Main Process
+ 120   0        196        196       6972          0          0 RUDPV1 Main Proc
+ 121   0          0          0       6972          0          0 bsm_timers      
+ 122   0          0          0       6972          0          0 bsm_xmt_proc    
+ 123   0          0          0       9972          0          0 CES Client SVC R
+ 124   0        196        196       6972          0          0 Dialer Forwarder
+ 125   0          0          0       6972          0          0 IP Cache Ager   
+ 126   0        196        196       9972          0          0 Adj Manager     
+ 127   0        196        196      12972          0          0 ATM OAM Input   
+ 128   0        196        196      12972          0          0 ATM OAM TIMER   
+ 129   0        940          0      10912          0          0 HTTP CORE       
+ 130   0          0          0       6972          0          0 RARP Input      
+ 131   0          0          0       6972          0          0 PAD InCall      
+ 132   0        196        196      12972          0          0 X.25 Background 
+ 133   0        196        196       6972          0          0 PPP Bind        
+ 134   0        196        196       6972          0          0 PPP SSS         
+ 135   0        196        196       6972          0          0 RBSCP Background
+ 136   0          0          0      12972          0          0 L2F management d
+ 137   0          0          0       6972          0          0 Inspect Timer   
+ 138   0          0          0       6972          0          0 cpf_process_msg_
+ 139   0          0          0       6972          0          0 Authentication P
+ 140   0          0          0       6972          0          0 Auth-proxy AAA B
+ 141   0          0          0       6972          0          0 CHKPT EXAMPLE   
+ 142   0          0          0       6972          0          0 CHKPT DevTest   
+ 143   0          0          0      12972          0          0 IPS Timer       
+ 144   0        368        196       7144          0          0 SDEE Management 
+ 145   0          0          0       6972          0          0 IPv6 Inspect Tim
+ 146   0       1136        196       7912          0          0 URL filter proc 
+ 147   0          0          0       6972          0          0 Crypto HW Proc  
+ 148   0      44916        196      51692          0          0 CCVPM_HDSPRM    
+ 149   0        228        228       6972          0          0 FLEX DSPRM MAIN 
+ 150   0          0          0       6972          0          0 FLEX DSP KEEPALI
+ 151   0        196        196       6972          0          0 CRM_CALL_UPDATE_
+ 152   0        228        228       6972          0          0 HDA DSPRM MAIN  
+ 153   0        196        196       6972          0          0 ENABLE AAA      
+ 154   0          0          0       6972          0          0 EM Background Pr
+ 155   0          0          0       6972          0          0 Key chain liveke
+ 156   0        196        196       6972          0          0 LINE AAA        
+ 157   0       7356      16048       6972          0          0 LOCAL AAA       
+ 158   0        988        196       7764          0          0 TPLUS           
+ 159   0        196        196       6972          0          0 VSP_MGR         
+ 160   0          0          0      12972          0          0 encrypt proc    
+ 161   0        348        196       9124          0          0 Crypto WUI      
+ 162   0        196        196       6972          0          0 Crypto Support  
+ 163   0      13896          0      23868          0          0 CCVPM_HTSP      
+ 164   0        196        196       6972          0          0 VPM_MWI_BACKGROU
+ 165   0        436          0       7408          0          0 CCVPM_R2        
+ 166   0          0          0       6972          0          0 FB/KS Log HouseK
+ 167   0          0          0       6972          0          0 EPHONE MWI BG Pr
+ 168   0        336          0       7308          0          0 CCSWVOICE       
+ 169   0          0          0       7032          0          0 cpf_process_tpQ 
+ 170   0        940          0      61912          0          0 http client proc
+ 171 162     744552     717464      39936          0          0 SSH Process     
+ 172   0      88248          0      95220          0          0 QOS_MODULE_MAIN 
+ 173   0        284          0      25256          0          0 RPMS_PROC_MAIN  
+ 174   0          0          0      24972          0          0 VoIP AAA        
+ 175   0          0          0       6972          0          0 crypto engine pr
+ 176   0       1436        660      13748          0          0 Crypto CA       
+ 177   0          0          0      12972          0          0 Crypto PKI-CRL  
+ 178   0          0          0       8972          0          0 Crypto SSL      
+ 179   0      46132       3696      67800          0          0 Crypto ACL      
+ 180   0          0          0       6972          0          0 CRYPTO QoS proce
+ 181   0          0          0       6972          0          0 Crypto INT      
+ 182   0       4732        196      17508          0          0 Crypto IKMP     
+ 183   0     467380      36180      18304          0          0 IPSEC key engine
+ 184   0          0          0       6972          0          0 IPSEC manual key
+ 185   0          0          0       6972          0          0 Crypto PAS Proc 
+ 186   0      24912          0      37884          0          0 Crypto Delete Ma
+ 187   0          0          0       8972          0          0 Key Proc        
+ 188   0          0          0       6972          0          0 PM Callback     
+ 189   0        164          0       7136          0          0 DATA Transfer Pr
+ 190   0        164          0       7136          0          0 DATA Collector  
+ 191   0        196        196       6972          0          0 AAA SEND STOP EV
+ 192   0          0          0       9992          0          0 EEM ED CLI      
+ 193   0          0          0      10008          0          0 EEM ED Counter  
+ 194   0          0          0       9972          0          0 EEM ED Interface
+ 195   0          0          0       9972          0          0 EEM ED IOSWD    
+ 196   0          0          0       9972          0          0 EEM ED Memory-th
+ 197   0          0          0       9972          0          0 EEM ED None     
+ 198   0          0          0       9972          0          0 EM ED OIR       
+ 199   0          0          0       9972          0          0 EEM ED SNMP     
+ 200   0          0          0       9972          0          0 EEM ED Timer    
+ 201   0      11056       1960      16068          0          0 EEM Server      
+ 202   0        196        196       6972          0          0 RMON Recycle Pro
+ 203   0        196        196       6972          0          0 RMON Deferred Se
+ 204   0          0          0       6972          0          0 Syslog Traps    
+ 205   0          0          0       6972          0          0 trunk conditioni
+ 206   0       4660          0      11632          0          0 trunk conditioni
+ 207   0       9160       1508      14468          0          0 VLAN Manager    
+ 208   0        196          0       7168          0          0 CEF Scanner     
+ 209   0      11508        856      20624          0          0 EEM Policy Direc
+ 210   0       3620       3620      12972          0          0 Syslog          
+ 211   0          0          0       6972          0          0 VPDN Scal       
+ 213   0      13480          0      11416          0          0 SSH Event handle
+                                 18705936 Total
+
+------------------ show process cpu ------------------
+
+
+CPU utilization for five seconds: 0%/0%; one minute: 0%; five minutes: 0%
+ PID Runtime(ms)   Invoked      uSecs   5Sec   1Min   5Min TTY Process 
+   1           0         2          0  0.00%  0.00%  0.00%   0 Chunk Manager    
+   2           0       767          0  0.00%  0.00%  0.00%   0 Load Meter       
+   3           0         1          0  0.00%  0.00%  0.00%   0 chkpt message ha 
+   4           0         1          0  0.00%  0.00%  0.00%   0 EDDRI_MAIN       
+   5        2784       440       6327  0.00%  0.06%  0.05%   0 Check heaps      
+   6           0         1          0  0.00%  0.00%  0.00%   0 Pool Manager     
+   7           0         2          0  0.00%  0.00%  0.00%   0 Timers           
+   8           0        64          0  0.00%  0.00%  0.00%   0 IPC Dynamic Cach 
+   9           0         1          0  0.00%  0.00%  0.00%   0 IPC Zone Manager 
+  10         168      3826         43  0.00%  0.04%  0.02%   0 IPC Periodic Tim 
+  11        1412      3826        369  0.00%  0.05%  0.09%   0 IPC Deferred Por 
+  12           0         1          0  0.00%  0.00%  0.00%   0 IPC Seat Manager 
+  13           0         1          0  0.00%  0.00%  0.00%   0 IPC BackPressure 
+  14           4         1       4000  0.00%  0.00%  0.00%   0 OIR Handler      
+  15           0         1          0  0.00%  0.00%  0.00%   0 Crash writer     
+  16           0       129          0  0.00%  0.00%  0.00%   0 Environmental mo 
+  17         456      1397        326  0.00%  0.00%  0.00%   0 ARP Input        
+  18           0         2          0  0.00%  0.00%  0.00%   0 ATM Idle Timer   
+  19           4         2       2000  0.00%  0.00%  0.00%   0 AAA high-capacit 
+  20           0         1          0  0.00%  0.00%  0.00%   0 AAA_SERVER_DEADT 
+  21           0         1          0  0.00%  0.00%  0.00%   0 Policy Manager   
+  22           0         2          0  0.00%  0.00%  0.00%   0 DDR Timers       
+  23           4         2       2000  0.00%  0.00%  0.00%   0 Entity MIB API   
+  24          76        12       6333  0.00%  0.00%  0.00%   0 EEM ED Syslog    
+  25          40      1148         34  0.00%  0.00%  0.00%   0 HC Counter Timer 
+  26           0         2          0  0.00%  0.00%  0.00%   0 Serial Backgroun 
+  27           0         1          0  0.00%  0.00%  0.00%   0 RO Notify Timers 
+  28           0         2          0  0.00%  0.00%  0.00%   0 SMART            
+  29           8      3826          2  0.00%  0.00%  0.00%   0 GraphIt          
+  30           4         2       2000  0.00%  0.00%  0.00%   0 Dialer event     
+  31           0         1          0  0.00%  0.00%  0.00%   0 SERIAL A'detect  
+  32           0         2          0  0.00%  0.00%  0.00%   0 XML Proxy Client 
+  33           0         1          0  0.00%  0.00%  0.00%   0 Inode Table Dest 
+  34           0         1          0  0.00%  0.00%  0.00%   0 Critical Bkgnd   
+  35          96      1922         49  0.00%  0.00%  0.00%   0 Net Background   
+  36           4         2       2000  0.00%  0.00%  0.00%   0 IDB Work         
+  37           0         7          0  0.00%  0.00%  0.00%   0 Logger           
+  38         172      3821         45  0.00%  0.00%  0.00%   0 TTY Background   
+  39          48      3827         12  0.00%  0.00%  0.00%   0 Per-Second Jobs  
+  40         648        52      12461  0.00%  0.00%  0.00%   0 crypto sw pk pro 
+  41           0         1          0  0.00%  0.00%  0.00%   0 IKE HA Mgr       
+  42           0         1          0  0.00%  0.00%  0.00%   0 IPSEC HA Mgr     
+  43           0         4          0  0.00%  0.00%  0.00%   0 rf task          
+  44           0         1          0  0.00%  0.00%  0.00%   0 Net Input        
+  45        2684       767       3499  0.00%  0.04%  0.06%   0 Compute load avg 
+  46         240        64       3750  0.00%  0.00%  0.00%   0 Per-minute Jobs  
+  47           0         1          0  0.00%  0.00%  0.00%   0 AggMgr Process   
+  48           0       126          0  0.00%  0.00%  0.00%   0 Transport Port A 
+  49           0         1          0  0.00%  0.00%  0.00%   0 dev_device_inser 
+  50           0         1          0  0.00%  0.00%  0.00%   0 dev_device_remov 
+  51           0       638          0  0.00%  0.00%  0.00%   0 mxt5100          
+  52           0         1          0  0.00%  0.00%  0.00%   0 sal_dpc_process  
+  53           0         1          0  0.00%  0.00%  0.00%   0 ARL Table Manage 
+  54           0         2          0  0.00%  0.00%  0.00%   0 ESWILPPM         
+  55           0         2          0  0.00%  0.00%  0.00%   0 Eswilp Storm Con 
+  56          12     15301          0  0.00%  0.00%  0.00%   0 Netclock Backgro 
+  57           0         2          0  0.00%  0.00%  0.00%   0 SM Monitor       
+  58           4         2       2000  0.00%  0.00%  0.00%   0 VNM DSPRM MAIN   
+  59           0         1          0  0.00%  0.00%  0.00%   0 DSPFARM DSP READ 
+  60           0         2          0  0.00%  0.00%  0.00%   0 FLEX DNLD MAIN   
+  61           0         1          0  0.00%  0.00%  0.00%   0 HDV background   
+  62           0         1          0  0.00%  0.00%  0.00%   0 RF_INTERDEV_DELA 
+  63           0         1          0  0.00%  0.00%  0.00%   0 RF_INTERDEV_SCTP 
+  64           4      3826          1  0.00%  0.00%  0.00%   0 Ether-Switch RBC 
+  65           0         1          0  0.00%  0.00%  0.00%   0 AAL2CPS TIMER_CU 
+  66           0         1          0  0.00%  0.00%  0.00%   0 IGMP Snooping Pr 
+  67           0         1          0  0.00%  0.00%  0.00%   0 IGMP Snooping Re 
+  68           0       129          0  0.00%  0.00%  0.00%   0 Call Management  
+  69           0         1          0  0.00%  0.00%  0.00%   0 RF_INTERDEV_SCTP 
+  70           0         2          0  0.00%  0.00%  0.00%   0 Dot11 auth Dot1x 
+  71           0         1          0  0.00%  0.00%  0.00%   0 Dot11 Mac Auth   
+  72           0         2          0  0.00%  0.00%  0.00%   0 dot1x            
+  73           0         2          0  0.00%  0.00%  0.00%   0 DTP Protocol     
+  74          20      3825          5  0.00%  0.00%  0.00%   0 PI MATM Aging Pr 
+  75           0       384          0  0.00%  0.00%  0.00%   0 EtherChnl        
+  76           8        28        285  0.00%  0.00%  0.00%   0 AAA Server       
+  77           0         1          0  0.00%  0.00%  0.00%   0 AAA ACCT Proc    
+  78           0         1          0  0.00%  0.00%  0.00%   0 ACCT Periodic Pr 
+  79           0         2          0  0.00%  0.00%  0.00%   0 AAA Dictionary R 
+  80           0       387          0  0.00%  0.00%  0.00%   0 CDP Protocol     
+  81        2152      5249        409  0.00%  0.05%  0.03%   0 IP Input         
+  82           0         1          0  0.00%  0.00%  0.00%   0 ICMP event handl 
+  83           0         5          0  0.00%  0.00%  0.00%   0 TurboACL         
+  84           0         2          0  0.00%  0.00%  0.00%   0 TurboACL chunk   
+  85           4         9        444  0.00%  0.00%  0.00%   0 MOP Protocols    
+  86           0         3          0  0.00%  0.00%  0.00%   0 PPP Hooks        
+  87         628       118       5322  0.00%  0.00%  0.00%   0 Exec             
+  88           0         1          0  0.00%  0.00%  0.00%   0 SSS Manager      
+  89           0       511          0  0.00%  0.00%  0.00%   0 SSS Test Client  
+  90           0         1          0  0.00%  0.00%  0.00%   0 SSS Feature Mana 
+  91          76     14944          5  0.00%  0.01%  0.00%   0 SSS Feature Time 
+  92           4         1       4000  0.00%  0.00%  0.00%   0 VPDN call manage 
+  93           0         1          0  0.00%  0.00%  0.00%   0 L2X Socket proce 
+  94           0         1          0  0.00%  0.00%  0.00%   0 L2X SSS manager  
+  95           4         2       2000  0.00%  0.00%  0.00%   0 L2TP mgmt daemon 
+  96           0         1          0  0.00%  0.00%  0.00%   0 X.25 Encaps Mana 
+  97           4         2       2000  0.00%  0.00%  0.00%   0 EAPoUDP Process  
+  98           0         2          0  0.00%  0.00%  0.00%   0 IP Host Track Pr 
+  99           0         1          0  0.00%  0.00%  0.00%   0 IPv6 RIB Redistr 
+ 100           0         2          0  0.00%  0.00%  0.00%   0 KRB5 AAA         
+ 101           0         1          0  0.00%  0.00%  0.00%   0 IP Traceroute    
+ 102           0         2          0  0.00%  0.00%  0.00%   0 PPP IP Route     
+ 103           0         2          0  0.00%  0.00%  0.00%   0 PPP IPCP         
+ 104           8        73        109  0.00%  0.00%  0.00%   0 IP Background    
+ 105          12         4       3000  0.00%  0.00%  0.00%   0 IP RIB Update    
+ 106           0         1          0  0.00%  0.00%  0.00%   0 SNMP Timers      
+ 107           0         1          0  0.00%  0.00%  0.00%   0 Asy FS Helper    
+ 108        1992      6692        297  0.00%  0.02%  0.05%   0 CEF process      
+ 109           0         1          0  0.00%  0.00%  0.00%   0 Socket Timers    
+ 110          80       528        151  0.00%  0.00%  0.00%   0 TCP Timer        
+ 111          64       190        336  0.00%  0.00%  0.00%   0 TCP Protocols    
+ 112           0         1          0  0.00%  0.00%  0.00%   0 COPS             
+ 113           0         2          0  0.00%  0.00%  0.00%   0 L2MM             
+ 114           0         1          0  0.00%  0.00%  0.00%   0 MRD              
+ 115           0         1          0  0.00%  0.00%  0.00%   0 IGMPSN           
+ 116           0         2          0  0.00%  0.00%  0.00%   0 RLM groups Proce 
+ 117           4         2       2000  0.00%  0.00%  0.00%   0 DDP              
+ 118           8         2       4000  0.00%  0.00%  0.00%   0 SCTP Main Proces 
+ 119           0         1          0  0.00%  0.00%  0.00%   0 IUA Main Process 
+ 120         256      3825         66  0.00%  0.00%  0.00%   0 RUDPV1 Main Proc 
+ 121           0         1          0  0.00%  0.00%  0.00%   0 bsm_timers       
+ 122          84      3825         21  0.00%  0.00%  0.00%   0 bsm_xmt_proc     
+ 123           0         1          0  0.00%  0.00%  0.00%   0 CES Client SVC R 
+ 124           0         2          0  0.00%  0.00%  0.00%   0 Dialer Forwarder 
+ 125           4        64         62  0.00%  0.00%  0.00%   0 IP Cache Ager    
+ 126         792        65      12184  0.00%  0.01%  0.00%   0 Adj Manager      
+ 127           0         2          0  0.00%  0.00%  0.00%   0 ATM OAM Input    
+ 128           4         2       2000  0.00%  0.00%  0.00%   0 ATM OAM TIMER    
+ 129           0        14          0  0.00%  0.00%  0.00%   0 HTTP CORE        
+ 130           0         1          0  0.00%  0.00%  0.00%   0 RARP Input       
+ 131           0         1          0  0.00%  0.00%  0.00%   0 PAD InCall       
+ 132           0         2          0  0.00%  0.00%  0.00%   0 X.25 Background  
+ 133           0         2          0  0.00%  0.00%  0.00%   0 PPP Bind         
+ 134           0         2          0  0.00%  0.00%  0.00%   0 PPP SSS          
+ 135         112     38234          2  0.08%  0.05%  0.08%   0 RBSCP Background 
+ 136           0       766          0  0.00%  0.00%  0.00%   0 L2F management d 
+ 137           0         1          0  0.00%  0.00%  0.00%   0 Inspect Timer    
+ 138           0         2          0  0.00%  0.00%  0.00%   0 cpf_process_msg_ 
+ 139           0        13          0  0.00%  0.00%  0.00%   0 Authentication P 
+ 140           0         1          0  0.00%  0.00%  0.00%   0 Auth-proxy AAA B 
+ 141           0         1          0  0.00%  0.00%  0.00%   0 CHKPT EXAMPLE    
+ 142           0         1          0  0.00%  0.00%  0.00%   0 CHKPT DevTest    
+ 143           0         1          0  0.00%  0.00%  0.00%   0 IPS Timer        
+ 144           4         2       2000  0.00%  0.00%  0.00%   0 SDEE Management  
+ 145           0         1          0  0.00%  0.00%  0.00%   0 IPv6 Inspect Tim 
+ 146           4         2       2000  0.00%  0.00%  0.00%   0 URL filter proc  
+ 147           0         1          0  0.00%  0.00%  0.00%   0 Crypto HW Proc   
+ 148          12         2       6000  0.00%  0.00%  0.00%   0 CCVPM_HDSPRM     
+ 149           4      1414          2  0.00%  0.00%  0.00%   0 FLEX DSPRM MAIN  
+ 150           4      1412          2  0.00%  0.00%  0.00%   0 FLEX DSP KEEPALI 
+ 151           0       155          0  0.00%  0.00%  0.00%   0 CRM_CALL_UPDATE_ 
+ 152           0         4          0  0.00%  0.00%  0.00%   0 HDA DSPRM MAIN   
+ 153           0         2          0  0.00%  0.00%  0.00%   0 ENABLE AAA       
+ 154           0         1          0  0.00%  0.00%  0.00%   0 EM Background Pr 
+ 155           0         1          0  0.00%  0.00%  0.00%   0 Key chain liveke 
+ 156           0         2          0  0.00%  0.00%  0.00%   0 LINE AAA         
+ 157          80       847         94  0.00%  0.00%  0.00%   0 LOCAL AAA        
+ 158           8         2       4000  0.00%  0.00%  0.00%   0 TPLUS            
+ 159           0         2          0  0.00%  0.00%  0.00%   0 VSP_MGR          
+ 160           0         1          0  0.00%  0.00%  0.00%   0 encrypt proc     
+ 161           0         3          0  0.00%  0.00%  0.00%   0 Crypto WUI       
+ 162           0         2          0  0.00%  0.00%  0.00%   0 Crypto Support   
+ 163           0         1          0  0.00%  0.00%  0.00%   0 CCVPM_HTSP       
+ 164           0         2          0  0.00%  0.00%  0.00%   0 VPM_MWI_BACKGROU 
+ 165           0         1          0  0.00%  0.00%  0.00%   0 CCVPM_R2         
+ 166           0         5          0  0.00%  0.00%  0.00%   0 FB/KS Log HouseK 
+ 167           0         1          0  0.00%  0.00%  0.00%   0 EPHONE MWI BG Pr 
+ 168           0         1          0  0.00%  0.00%  0.00%   0 CCSWVOICE        
+ 169           0         1          0  0.00%  0.00%  0.00%   0 cpf_process_tpQ  
+ 170           0         1          0  0.00%  0.00%  0.00%   0 http client proc 
+ 171         792       371       2134  0.00%  0.21%  0.08% 162 SSH Process      
+ 172           4         1       4000  0.00%  0.00%  0.00%   0 QOS_MODULE_MAIN  
+ 173           0         1          0  0.00%  0.00%  0.00%   0 RPMS_PROC_MAIN   
+ 174           0         1          0  0.00%  0.00%  0.00%   0 VoIP AAA         
+ 175           0         1          0  0.00%  0.00%  0.00%   0 crypto engine pr 
+ 176           8         4       2000  0.00%  0.00%  0.00%   0 Crypto CA        
+ 177           0         1          0  0.00%  0.00%  0.00%   0 Crypto PKI-CRL   
+ 178           0         1          0  0.00%  0.00%  0.00%   0 Crypto SSL       
+ 179           8         4       2000  0.00%  0.00%  0.00%   0 Crypto ACL       
+ 180           0         1          0  0.00%  0.00%  0.00%   0 CRYPTO QoS proce 
+ 181           0         1          0  0.00%  0.00%  0.00%   0 Crypto INT       
+ 182           4         3       1333  0.00%  0.00%  0.00%   0 Crypto IKMP      
+ 183         136       194        701  0.00%  0.00%  0.00%   0 IPSEC key engine 
+ 184           0         1          0  0.00%  0.00%  0.00%   0 IPSEC manual key 
+ 185           0         1          0  0.00%  0.00%  0.00%   0 Crypto PAS Proc  
+ 186           0         1          0  0.00%  0.00%  0.00%   0 Crypto Delete Ma 
+ 187           0         1          0  0.00%  0.00%  0.00%   0 Key Proc         
+ 188           0         1          0  0.00%  0.00%  0.00%   0 PM Callback      
+ 189           0         1          0  0.00%  0.00%  0.00%   0 DATA Transfer Pr 
+ 190           0         1          0  0.00%  0.00%  0.00%   0 DATA Collector   
+ 191           0         2          0  0.00%  0.00%  0.00%   0 AAA SEND STOP EV 
+ 192           0         3          0  0.00%  0.00%  0.00%   0 EEM ED CLI       
+ 193           0         2          0  0.00%  0.00%  0.00%   0 EEM ED Counter   
+ 194           0         2          0  0.00%  0.00%  0.00%   0 EEM ED Interface 
+ 195           4         3       1333  0.00%  0.00%  0.00%   0 EEM ED IOSWD     
+ 196           0         2          0  0.00%  0.00%  0.00%   0 EEM ED Memory-th 
+ 197           0         2          0  0.00%  0.00%  0.00%   0 EEM ED None      
+ 198           0         2          0  0.00%  0.00%  0.00%   0 EM ED OIR        
+ 199           0         2          0  0.00%  0.00%  0.00%   0 EEM ED SNMP      
+ 200           0        65          0  0.00%  0.00%  0.00%   0 EEM ED Timer     
+ 201          16       780         20  0.00%  0.00%  0.00%   0 EEM Server       
+ 202          24       384         62  0.00%  0.00%  0.00%   0 RMON Recycle Pro 
+ 203           0         2          0  0.00%  0.00%  0.00%   0 RMON Deferred Se 
+ 204           0         1          0  0.00%  0.00%  0.00%   0 Syslog Traps     
+ 205         300      3805         78  0.00%  0.00%  0.00%   0 trunk conditioni 
+ 206           0         1          0  0.00%  0.00%  0.00%   0 trunk conditioni 
+ 207           4         2       2000  0.00%  0.00%  0.00%   0 VLAN Manager     
+ 208           0       132          0  0.00%  0.00%  0.00%   0 CEF Scanner      
+ 209           0         2          0  0.00%  0.00%  0.00%   0 EEM Policy Direc 
+ 210          12         5       2400  0.00%  0.00%  0.00%   0 Syslog           
+ 211           0         1          0  0.00%  0.00%  0.00%   0 VPDN Scal        
+ 213           8         4       2000  0.00%  0.00%  0.00%   0 SSH Event handle
+
+------------------ show process cpu history ------------------
+
+
+
+Accra_main_R1   01:03:52 AM Friday Mar 1 2002 UTC
+
+                                                                
+                                                                
+                  11111                              1111122222 
+100                                                             
+ 90                                                             
+ 80                                                             
+ 70                                                             
+ 60                                                             
+ 50                                                             
+ 40                                                             
+ 30                                                             
+ 20                                                             
+ 10                                                             
+   0....5....1....1....2....2....3....3....4....4....5....5....6
+             0    5    0    5    0    5    0    5    0    5    0
+               CPU% per second (last 60 seconds)
+
+                                                                
+                                                                
+    3111   121 331 1 22  11 1111 311413141  1 1  71313 1 3111134
+100                                                             
+ 90                                                             
+ 80                                                             
+ 70                                                             
+ 60                                                             
+ 50                                                             
+ 40                                                             
+ 30                                                             
+ 20                                                             
+ 10                                              *              
+   0....5....1....1....2....2....3....3....4....4....5....5....6
+             0    5    0    5    0    5    0    5    0    5    0
+               CPU% per minute (last 60 minutes)
+              * = maximum CPU%   # = average CPU%
+
+                                                                            
+                                                                            
+    7                                                                       
+100                                                                         
+ 90                                                                         
+ 80                                                                         
+ 70                                                                         
+ 60                                                                         
+ 50                                                                         
+ 40                                                                         
+ 30                                                                         
+ 20                                                                         
+ 10 *                                                                       
+   0....5....1....1....2....2....3....3....4....4....5....5....6....6....7..
+             0    5    0    5    0    5    0    5    0    5    0    5    0  
+                   CPU% per hour (last 72 hours)
+                  * = maximum CPU%   # = average CPU%
+
+
+
+------------------ show diag ------------------
+
+
+c3700 IO-Board EEPROM:
+	Hardware Revision        : 2.0
+	Top Assy. Part Number    : 800-14462-01
+	Board Revision           : B0
+	Deviation Number         : 0-0
+	Fab Version              : 03
+	PCB Serial Number        : XXXXXXXXXXX
+	RMA Test History         : 00
+	RMA Number               : 0-0-0-0
+	RMA History              : 00
+	Calibration Data         : Minimum: -1 dBmV, Maximum: -1 dBmV
+	      Calibration values : 0xFFFF 0xFFFF 0xFFFF 0xC28B 0x5858 0x5858 
+	                           0x5858 0x5858 0x5858 0x58FF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFF15 0xA3C7 0x8B00 0x0000 0x0060 
+	                           0x0E73 0xCC66 0x0C88 0x84EF 0x4321 0xCD60 
+	                           0x0E74 0x580B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D15 0xA3C7 0x8B00 0x0000 0x0060 
+	                           0x0E73 0xCC66 0x0C88 0x84EF 0x4321 0xCD60 
+	                           0x0E74 0x580B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D15 0xA3C7 0x8B00 0x0000 0x0060 
+	                           0x0E73 0xCC66 0x0C88 0x84EF 0x4321 0xCD60 
+	                           0x0E74 0x580B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D15 0xA3C7 
+	Chassis Serial Number    : XXXXXXXXXXX
+	EEPROM format version 4
+	EEPROM contents (hex):
+	  0x00: 04 FF 40 02 F8 41 02 00 C0 46 03 20 00 38 7E 01
+	  0x10: 42 42 30 80 00 00 00 00 02 03 C1 8B 58 58 58 58
+	  0x20: 58 58 58 58 58 58 58 03 00 81 00 00 00 00 04 00
+	  0x30: C8 09 FF FF FF FF FF FF FF FF FF C2 8B 58 58 58
+	  0x40: 58 58 58 58 58 58 58 58 FF FF FF FF FF FF FF FF
+	  0x50: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+	  0x60: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+	  0x70: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+c3700 Mid-Plane EEPROM:
+	Hardware Revision        : 2.0
+	Top Assy. Part Number    : 800-12289-01
+	Board Revision           : A0
+	Deviation Number         : 0-0
+	Fab Version              : 05
+	PCB Serial Number        : XXXXXXXXXXX
+	RMA Test History         : 00
+	RMA Number               : 0-0-0-0
+	RMA History              : 00
+	Calibration Data         : Minimum: -1 dBmV, Maximum: -1 dBmV
+	      Calibration values : 0xFFFF 0xFFFF 0xFFFF 0xC306 0xC402 0x0663 
+	                           0x0000 0x4300 0x50C2 0x8B46 0x5458 0x3039 
+	                           0x3435 0x5730 0x4D59 0xFFFF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFF15 0xA3C7 0x8B00 0x0000 0x0060 
+	                           0x0E73 0xCC66 0x0C88 0x84EF 0x4321 0xCD60 
+	                           0x0E74 0x580B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D15 0xA3C7 0x8B00 0x0000 0x0060 
+	                           0x0E73 0xCC66 0x0C88 0x84EF 0x4321 0xCD60 
+	                           0x0E74 0x580B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 0x0D0B 
+	                           0x0D0B 0x0D15 0xA3C7 0x8B00 0x0000 0x0162 
+	                           0x993D 0xB066 0x0C88 0x8400 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0015 0xA3C7 
+	Chassis MAC Address      : c402.0663.0000
+	MAC Address block size   : 80
+	Chassis Serial Number    : FTX0945W0MY
+	EEPROM format version 4
+	EEPROM contents (hex):
+	  0x00: 04 FF 40 03 3E 41 02 00 C0 46 03 20 00 30 01 01
+	  0x10: 42 41 30 80 00 00 00 00 02 05 C1 8B 58 58 58 58
+	  0x20: 58 58 58 58 58 58 58 03 00 81 00 00 00 00 04 00
+	  0x30: C8 09 FF FF FF FF FF FF FF FF FF C3 06 C4 02 06
+	  0x40: 63 00 00 43 00 50 C2 8B 46 54 58 30 39 34 35 57
+	  0x50: 30 4D 59 FF FF FF FF FF FF FF FF FF FF FF FF FF
+	  0x60: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+	  0x70: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+Slot 0:
+	C3745 Mother board 2FE(TX)-3W Port adapter, 2 ports
+	Port adapter is analyzed 
+	Port adapter insertion time 01:03:47 ago
+	EEPROM contents at hardware discovery:
+	PCB Serial Number        : XXXXXXXXXXX
+	Processor type           : 69 
+	Top Assy. Part Number    : 800-15934-03
+	Board Revision           : A0
+	Fab Part Number          : 28-4672-04
+	Deviation Number         : 65535-65535
+	Manufacturing Test Data  : FF FF FF FF FF FF FF FF 
+	RMA Number               : 0-0-0-0
+	RMA History              : 00
+	RMA Test History         : 00
+	Field Diagnostics Data   : FF FF FF FF FF FF FF FF 
+	Hardware Revision        : 2.0
+	Fab Version              : 04
+	Chassis Serial Number    : XXXXXXXXXXX
+	Product (FRU) Number     : C3745-2FE
+	EEPROM format version 4
+	EEPROM contents (hex):
+	  0x00: 04 FF C1 8B 58 58 58 58 58 58 58 58 58 58 58 09
+	  0x10: 69 40 02 F7 C0 46 03 20 00 3E 3E 03 42 41 30 85
+	  0x20: 1C 12 40 04 80 FF FF FF FF C4 08 FF FF FF FF FF
+	  0x30: FF FF FF 81 00 00 00 00 04 00 03 00 C5 08 FF FF
+	  0x40: FF FF FF FF FF FF 41 02 00 02 04 C2 8B 58 58 58
+	  0x50: 58 58 58 58 58 58 58 58 FF FF FF FF FF FF FF FF
+	  0x60: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+	  0x70: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+
+
+
+------------------ show platform ------------------
+
+ 3745 Network IO Interrupt Throttling:
+ throttle count=0, timer count=0
+ active=0, configured=0
+ netint usec=4000, netint mask usec=1000
+ IO Mask1 0, IO Mask2 1711
+ Per Slot Intr Mask is 0
+
+3745 Backplane EEPROM:
+	Hardware Revision        : 2.0
+	Top Assy. Part Number    : 800-14462-01
+	Board Revision           : B0
+	Deviation Number         : 0-0
+	Fab Version              : 03
+	PCB Serial Number        : XXXXXXXXXXX
+	RMA Test History         : 00
+	RMA Number               : 0-0-0-0
+	RMA History              : 00
+	Calibration Data         : Minimum: -1 dBmV, Maximum: -1 dBmV
+	      Calibration values : 0xFFFF 0xFFFF 0xFFFF 0xC28B 0x5858 0x5858 
+	                           0x5858 0x5858 0x5858 0x58FF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 0xFFFF 
+	                           0xFFFF 0xFF15 0xA3C7 0x8B00 0x0000 0x0162 
+	                           0x993D 0xB066 0x0C88 0x8400 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0000 0x0000 0x0000 0x0000 0x0000 
+	                           0x0000 0x0015 0xA3C7 0x8B00 0x0000 0x0160 
+	                           0x0E73 0xCC66 0x0C88 0x8400 0x0000 0x0066 
+	                           0x0D83 0x4862 0x6B0D 0x2062 0x6AEA 0xA462 
+	                           0x6AFE 0x0462 0x6B0A 0x6862 0x6B0A 0x5C62 
+	                           0x6AE0 0x7862 0x6AEE 0xC862 0x6AEC 0xD462 
+	                           0x6ADD 0x0C62 0x6ADD 0xE062 0x6ADE 0xAC62 
+	                           0x6B00 0xDC62 0x6AF6 0x0462 0x6AF6 0xC862 
+	                           0x6AF7 0x8C62 0x6B05 0x5062 0x6B04 0xF462 
+	                           0x6B02 0xB462 0x6B03 0x8862 0x6B02 0x9462 
+	                           0x6AE1 0x5C62 0x6AF5 0x9462 0x6B05 0xF462 
+	                           0x6B05 0xB000 0x0000 0x0064 0xEBB5 0x0449 
+	                           0x4F53 0x2044 0x4200 0x0000 0x0000 0x0000 
+	                           0x0000 0x0015 0xA3C7 0x8B00 0x0000 0x0160 
+	                           0x0E73 0xCC66 0x0C88 0x8466 0x0D82 0xD866 
+	                           0x0D83 0xD862 0x6AD9 0x9062 0x6AC0 0xF062 
+	                           0x6ACB 0x0862 0x6AD8 0xC462 0x6AD7 0xC062 
+	                           0x6AC9 0x5062 0x6AC1 0x7462 0x6AC2 0xC462 
+	                           0x6AC6 0xE062 0x6AC5 0x9C62 0x6AC5 0x6062 
+	                           0x6ACC 0xAC62 0x6ACF 0x9462 0x6ACE 0x5062 
+	                           0x6ACE 0x1462 0x6AD5 0x7862 0x6AD4 0xB062 
+	                           0x6AD2 0x7462 0x6AD1 0x3462 0x6AD0 0xF862 
+	                           0x6ACA 0x3862 0x6ACB 0x8C62 0x6AD7 0x0462 
+	                           0x6AD6 0x4400 0x0000 0x0066 0x0BD5 0x4449 
+	                           0x6E2D 0x6D65 0x6D6F 0x7279 0x2044 0x4200 
+	                           0x0000 0x0015 0xA3C7 
+	Chassis Serial Number    : XXXXXXXXXXX
+	EEPROM format version 4
+	EEPROM contents (hex):
+	  0x00: 04 FF 40 02 F8 41 02 00 C0 46 03 20 00 38 7E 01
+	  0x10: 42 42 30 80 00 00 00 00 02 03 C1 8B 58 58 58 58
+	  0x20: 58 58 58 58 58 58 58 03 00 81 00 00 00 00 04 00
+	  0x30: C8 09 FF FF FF FF FF FF FF FF FF C2 8B 58 58 58
+	  0x40: 58 58 58 58 58 58 58 58 FF FF FF FF FF FF FF FF
+	  0x50: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+	  0x60: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+	  0x70: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+TLB entries :
+Size  Virt Address range      Phy Address range       Attributes
+ 1M   0x3C000000:0x3C1FFFFF   0x3C000000:0x3C1FFFFF   CacheMode=2, RW, Valid
+ 16M  0x30000000:0x31FFFFFF   0x30000000:0x31FFFFFF   CacheMode=2, RW, Valid
+ 16M  0x32000000:0x33FFFFFF   0x32000000:0x33FFFFFF   CacheMode=2, RW, Valid
+ 4M   0x3A000000:0x3A7FFFFF   0x4A000000:0x4A7FFFFF   CacheMode=2, RW, Valid
+ 4M   0x3A800000:0x3AFFFFFF   0x4A800000:0x4AFFFFFF   CacheMode=2, RW, Valid
+ 1M   0x24000000:0x241FFFFF   0x24000000:0x241FFFFF   CacheMode=2, RW, Valid
+ 4M   0x3D000000:0x3D7FFFFF   0x4D000000:0x4D7FFFFF   CacheMode=2, RW, Valid
+ 4M   0x3E000000:0x3E7FFFFF   0x4D800000:0x4DFFFFFF   CacheMode=2, RW, Valid
+ 4M   0x3D800000:0x3DFFFFFF   0x4E000000:0x4E7FFFFF   CacheMode=2, RW, Valid
+ 4M   0x3E800000:0x3EFFFFFF   0x4E800000:0x4EFFFFFF   CacheMode=2, RW, Valid
+ 1M   0x3C200000:0x3C3FFFFF   0x3C200000:0x3C3FFFFF   CacheMode=2, RW, Valid
+ 16M  0x60000000:0x61FFFFFF   0x00000000:0x01FFFFFF   CacheMode=3, RO, Valid
+ 4M   0x62000000:0x627FFFFF   0x02000000:0x027FFFFF   CacheMode=3, RO, Valid
+ 1M   0x62800000:0x629FFFFF   0x02800000:0x029FFFFF   CacheMode=3, RO, Valid
+ 1M   0x62A00000:0x62BFFFFF   0x02A00000:0x02BFFFFF   CacheMode=3, RO, Valid
+ 256K 0x62C00000:0x62C7FFFF   0x02C00000:0x02C7FFFF   CacheMode=3, RO, Valid
+ 256K 0x62C80000:0x62CFFFFF   0x02C80000:0x02CFFFFF   CacheMode=3, RO, Valid
+ 64K  0x62D00000:0x62D1FFFF   0x02D00000:0x02D1FFFF   CacheMode=3, RO, Valid
+ 64K  0x62D20000:0x62D3FFFF   0x02D20000:0x02D3FFFF   CacheMode=3, RW, Valid
+ 64K  0x62D40000:0x62D5FFFF   0x02D40000:0x02D5FFFF   CacheMode=3, RW, Valid
+ 64K  0x62D60000:0x62D7FFFF   0x02D60000:0x02D7FFFF   CacheMode=3, RW, Valid
+ 256K 0x62D80000:0x62DFFFFF   0x02D80000:0x02DFFFFF   CacheMode=3, RW, Valid
+ 1M   0x62E00000:0x62FFFFFF   0x02E00000:0x02FFFFFF   CacheMode=3, RW, Valid
+ 4M   0x63000000:0x637FFFFF   0x03000000:0x037FFFFF   CacheMode=3, RW, Valid
+ 4M   0x63800000:0x63FFFFFF   0x03800000:0x03FFFFFF   CacheMode=3, RW, Valid
+ 16M  0x64000000:0x65FFFFFF   0x04000000:0x05FFFFFF   CacheMode=3, RW, Valid
+ 16M  0x66000000:0x67FFFFFF   0x06000000:0x07FFFFFF   CacheMode=3, RW, Valid
+ 16M  0x68000000:0x69FFFFFF   0x08000000:0x09FFFFFF   CacheMode=3, RW, Valid
+ 16M  0x6A000000:0x6BFFFFFF   0x0A000000:0x0BFFFFFF   CacheMode=3, RW, Valid
+ 16M  0x6C000000:0x6DFFFFFF   0x0C000000:0x0DFFFFFF   CacheMode=3, RW, Valid
+ 16M  0x6E000000:0x6FFFFFFF   0x0E000000:0x0FFFFFFF   CacheMode=3, RW, Valid
+ 1M   0x0F400000:0x0F5FFFFF   0x0F400000:0x0F5FFFFF   CacheMode=2, RW, Valid
+ 1M   0x0F600000:0x0F7FFFFF   0x0F600000:0x0F7FFFFF   CacheMode=2, RW, Valid
+ 4M   0x0F800000:0x0FFFFFFF   0x0F800000:0x0FFFFFFF   CacheMode=2, RW, Valid
+ 1M   0x4F400000:0x4F5FFFFF   0x0F400000:0x0F5FFFFF   CacheMode=0, RW, Valid
+ 1M   0x4F600000:0x4F7FFFFF   0x0F600000:0x0F7FFFFF   CacheMode=0, RW, Valid
+ 4M   0x4F800000:0x4FFFFFFF   0x0F800000:0x0FFFFFFF   CacheMode=0, RW, Valid
+
+
+Dimm 0 SPD data :
+Size of dimm                 = 0 Megabytes
+Memory Type                  = 0x0 
+Row Addresses                = 0x0 
+Column Address               = 0x0 
+Module Rows                  = 0x0 
+Data Width                   = 0x0   
+Voltage Interface            = 0x0 
+Cycle Time                   = 0x0 
+Access Time                  = 0x0 
+Configuration Type           = 0x0 
+Refresh Rate/Type            = 0x0 
+Primary Width                = 0x0 
+Error Width                  = 0x0 
+Minimum Clock Delay          = 0x0 
+Burst Lengths                = 0x0 
+Number of Banks              = 0x0 
+Cas Latencies                = 0x0 
+Write Latency                = 0x0 
+Module Attributes            = 0x0 
+General Attributes           = 0x0 
+Min Cycle Time, CAS of 2     = 0x0 
+Access Clock Cycle, CAS of 2 = 0x0 
+Min Cycle Time, CAS of 1     = 0x0 
+Access Clock Cycle, CAS of 2 = 0x0 
+Row Precharge                = 0x0 
+Row Active to Row Active     = 0x0 
+RAS CAS Delay                = 0x0 
+Ras Pulse Width              = 0x0 
+Row Density                  = 0x0 
+Vendor Id                    = 0000000000000000
+Module Part Number           = ^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@
+Module Revision Code         = 0000
+	SPD contents (hex):
+	 0x00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x10: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x30: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x40: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x50: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x60: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x70: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+Dimm 1 SPD data :
+Size of dimm                 = 0 Megabytes
+Memory Type                  = 0x0 
+Row Addresses                = 0x0 
+Column Address               = 0x0 
+Module Rows                  = 0x0 
+Data Width                   = 0x0   
+Voltage Interface            = 0x0 
+Cycle Time                   = 0x0 
+Access Time                  = 0x0 
+Configuration Type           = 0x0 
+Refresh Rate/Type            = 0x0 
+Primary Width                = 0x0 
+Error Width                  = 0x0 
+Minimum Clock Delay          = 0x0 
+Burst Lengths                = 0x0 
+Number of Banks              = 0x0 
+Cas Latencies                = 0x0 
+Write Latency                = 0x0 
+Module Attributes            = 0x0 
+General Attributes           = 0x0 
+Min Cycle Time, CAS of 2     = 0x0 
+Access Clock Cycle, CAS of 2 = 0x0 
+Min Cycle Time, CAS of 1     = 0x0 
+Access Clock Cycle, CAS of 2 = 0x0 
+Row Precharge                = 0x0 
+Row Active to Row Active     = 0x0 
+RAS CAS Delay                = 0x0 
+Ras Pulse Width              = 0x0 
+Row Density                  = 0x0 
+Vendor Id                    = 0000000000000000
+Module Part Number           = ^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@
+Module Revision Code         = 0000
+	SPD contents (hex):
+	 0x00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x10: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x30: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x40: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x50: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x60: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	 0x70: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+------------------ show pci hardware ------------------
+
+
+GT64120 External PCI Configuration registers:
+PCI_0:
+ Vendor / Device ID   : 0xAB115396 (b/s 0x965311AB)
+ Status / Command     : 0x00000000 (b/s 0x00000000)
+ Class / Revision     : 0x05800003 (b/s 0x03008005)
+ Latency              : 0x00000000 (b/s 0x00000000)
+ RAS[1:0] Base        : 0x00000000 (b/s 0x00000000)
+ RAS[3:2] Base        : 0x00000000 (b/s 0x00000000)
+ CS[2:0] Base         : 0x00000000 (b/s 0x00000000)
+ CS[3] Base           : 0x00000000 (b/s 0x00000000)
+ Mem Map Base         : 0x00000000 (b/s 0x00000000)
+ IO Map Base          : 0x00000000 (b/s 0x00000000)
+ Subsystem Vendor / D : 0x00000000 (b/s 0x00000000)
+ Int Pin / Line       : 0x00000000 (b/s 0x00000000)
+ Swap RAS[1:0] Base   : 0x00000000 (b/s 0x00000000)
+ Swap RAS[3:2] Base   : 0x00000000 (b/s 0x00000000)
+ Swap CS[3] Base      : 0x00000000 (b/s 0x00000000)
+PCI_1:
+ Vendor / Device ID   : 0x00000000 (b/s 0x00000000)
+ Status / Command     : 0x00000000 (b/s 0x00000000)
+ Class / Revision     : 0x00000000 (b/s 0x00000000)
+ Latency              : 0x00000000 (b/s 0x00000000)
+ RAS[1:0] Base        : 0x00000000 (b/s 0x00000000)
+ RAS[3:2] Base        : 0x00000000 (b/s 0x00000000)
+ CS[2:0] Base         : 0x00000000 (b/s 0x00000000)
+ CS[3] Base           : 0x00000000 (b/s 0x00000000)
+ Mem Map Base         : 0x00000000 (b/s 0x00000000)
+ IO Map Base          : 0x00000000 (b/s 0x00000000)
+ Subsystem Vendor / D : 0x00000000 (b/s 0x00000000)
+ Int Pin / Line       : 0x00000000 (b/s 0x00000000)
+ Swap RAS[1:0] Base   : 0x00000000 (b/s 0x00000000)
+ Swap RAS[3:2] Base   : 0x00000000 (b/s 0x00000000)
+ Swap CS[3] Base      : 0x00000000 (b/s 0x00000000)
+
+
+------------------ show pci controller ------------------
+
+
+GT64120 Channel 1 DMA (Packet coalescing DMA channel):
+ dma_list=0x6568835C, dma_ring=0xF599AE0, dma_entries=256
+ dma_free=0x65688744, dma_reqt=0x65688744, dma_done=0x65688744
+ thread=0x65688730, thread_end=0x65688730
+ backup_thread=0x0, backup_thread_end=0x0
+ dma_working=0, dma_stalls=0, dma_stall_loop=0
+ dma_complete=6706, post_coalesce_frames=6706
+ exhausted_dma_entries=0, post_dma_callback=6540
+
+GT64120 Rev level     : 5
+GT64120 Register Dump : Registers at 0x24000000
+CPU Interface :
+ cpu_interface_conf   : 0x00000000 (b/s 0x00000000)
+ multi_gt             : 0x00000000 (b/s 0x00000000)
+Processor Address Space :
+ ras10_low            : 0x00000000 (b/s 0x00000000)
+ ras10_high           : 0x7F000000 (b/s 0x0000007F)
+ ras32_low            : 0x00010000 (b/s 0x00000100)
+ ras32_high           : 0x7F000000 (b/s 0x0000007F)
+ cs20_low             : 0x00000000 (b/s 0x00000000)
+ cs20_high            : 0x00000000 (b/s 0x00000000)
+ cs3_boot_low         : 0x00000000 (b/s 0x00000000)
+ cs3_boot_high        : 0x00000000 (b/s 0x00000000)
+ pci_io_low           : 0x00000000 (b/s 0x00000000)
+ pci_io_high          : 0x00000000 (b/s 0x00000000)
+ pci_mem_low          : 0x00000000 (b/s 0x00000000)
+ pci_mem_high         : 0x00000000 (b/s 0x00000000)
+ pci_mem1_low         : 0x00000000 (b/s 0x00000000)
+ pci_mem1_high        : 0x00000000 (b/s 0x00000000)
+ pci1_io_low          : 0x00000000 (b/s 0x00000000)
+ pci1_io_high         : 0x00000000 (b/s 0x00000000)
+ pci1_mem0_low        : 0x00000000 (b/s 0x00000000)
+ pci1_mem0_high       : 0x00000000 (b/s 0x00000000)
+ pci1_mem1_low        : 0x00000000 (b/s 0x00000000)
+ pci1_mem1_high       : 0x00000000 (b/s 0x00000000)
+ internal_spc_decode  : 0x00000000 (b/s 0x00000000)
+ bus_err_low          : 0x00000000 (b/s 0x00000000)
+ bus_err_high         : 0x00000000 (b/s 0x00000000)
+ pci0_sync_barrier    : 0x00000000 (b/s 0x00000000)
+ pci1_sync_barrier    : 0x00000000 (b/s 0x00000000)
+ ras10_addr_remap     : 0x00000000 (b/s 0x00000000)
+ ras32_addr_remap     : 0x00000000 (b/s 0x00000000)
+ cs20_remap           : 0x00000000 (b/s 0x00000000)
+ cs3_boot_remap       : 0x00000000 (b/s 0x00000000)
+ pci0_io_remap        : 0x00000000 (b/s 0x00000000)
+ pci0_mem0_remap      : 0x00000000 (b/s 0x00000000)
+ pci0_mem1_remap      : 0x00000000 (b/s 0x00000000)
+ pci1_io_remap        : 0x00000000 (b/s 0x00000000)
+ pci1_mem0_remap      : 0x00000000 (b/s 0x00000000)
+ pci1_mem1_remap      : 0x00000000 (b/s 0x00000000)
+SDRAM/Device Address Space :
+ ras0_low             : 0x00000000 (b/s 0x00000000)
+ ras0_high            : 0xFF000000 (b/s 0x000000FF)
+ ras1_low             : 0x7F000000 (b/s 0x0000007F)
+ ras1_high            : 0x00000000 (b/s 0x00000000)
+ ras2_low             : 0x00000000 (b/s 0x00000000)
+ ras2_high            : 0xFF000000 (b/s 0x000000FF)
+ ras3_low             : 0x7F000000 (b/s 0x0000007F)
+ ras3_high            : 0x00000000 (b/s 0x00000000)
+ cs0_low              : 0x00000000 (b/s 0x00000000)
+ cs0_high             : 0x00000000 (b/s 0x00000000)
+ cs1_low              : 0x00000000 (b/s 0x00000000)
+ cs1_high             : 0x00000000 (b/s 0x00000000)
+ cs2_low              : 0x00000000 (b/s 0x00000000)
+ cs2_high             : 0x00000000 (b/s 0x00000000)
+ cs3_low              : 0x00000000 (b/s 0x00000000)
+ cs3_high             : 0x00000000 (b/s 0x00000000)
+ boot_cs_low          : 0x00000000 (b/s 0x00000000)
+ boot_cs_high         : 0x00000000 (b/s 0x00000000)
+ addr_decode_err      : 0x00000000 (b/s 0x00000000)
+ addr_decode          : 0x00000000 (b/s 0x00000000)
+ dram_config          : 0x00000000 (b/s 0x00000000)
+ dram_bank0_param     : 0x00000000 (b/s 0x00000000)
+ dram_bank1_param     : 0x00000000 (b/s 0x00000000)
+ dram_bank2_param     : 0x00000000 (b/s 0x00000000)
+ dram_bank3_param     : 0x00000000 (b/s 0x00000000)
+ dram_oper_mode       : 0x00000000 (b/s 0x00000000)
+Device Parameters :
+ device_bank0_param   : 0x00000000 (b/s 0x00000000)
+ device_bank1_param   : 0x00000000 (b/s 0x00000000)
+ device_bank2_param   : 0x00000000 (b/s 0x00000000)
+ device_bank3_param   : 0x00000000 (b/s 0x00000000)
+ boot_bank_param      : 0x00000000 (b/s 0x00000000)
+DMA Channels :
+ ch0_dma_count        : 0x00000000 (b/s 0x00000000)
+ ch1_dma_count        : 0x00000000 (b/s 0x00000000)
+ ch2_dma_count        : 0x00000000 (b/s 0x00000000)
+ ch3_dma_count        : 0x00000000 (b/s 0x00000000)
+ ch0_dma_src          : 0x00000000 (b/s 0x00000000)
+ ch1_dma_src          : 0x200D5F0F (b/s 0x0F5F0D20)
+ ch2_dma_src          : 0x00000000 (b/s 0x00000000)
+ ch3_dma_src          : 0x00000000 (b/s 0x00000000)
+ ch0_dma_dst          : 0x00000000 (b/s 0x00000000)
+ ch1_dma_dst          : 0x2AAB7C0F (b/s 0x0F7CAB2A)
+ ch2_dma_dst          : 0x00000000 (b/s 0x00000000)
+ ch3_dma_dst          : 0x00000000 (b/s 0x00000000)
+ ch0_next_ptr         : 0x00000000 (b/s 0x00000000)
+ ch1_next_ptr         : 0x00000000 (b/s 0x00000000)
+ ch2_next_ptr         : 0x00000000 (b/s 0x00000000)
+ ch3_next_ptr         : 0x00000000 (b/s 0x00000000)
+ ch0_current_ptr      : 0x00000000 (b/s 0x00000000)
+ ch1_current_ptr      : 0x00000000 (b/s 0x00000000)
+ ch2_current_ptr      : 0x00000000 (b/s 0x00000000)
+ ch3_current_ptr      : 0x00000000 (b/s 0x00000000)
+ ch0_ctrl             : 0x00000000 (b/s 0x00000000)
+ ch1_ctrl             : 0xC01C0000 (b/s 0x00001CC0)
+ ch2_ctrl             : 0x00000000 (b/s 0x00000000)
+ ch3_ctrl             : 0x00000000 (b/s 0x00000000)
+ arbiter_ctrl         : 0x00000000 (b/s 0x00000000)
+Timer/Counters :
+ ct0                  : 0x00000000 (b/s 0x00000000)
+ ct1                  : 0x00000000 (b/s 0x00000000)
+ ct2                  : 0x00000000 (b/s 0x00000000)
+ ct3                  : 0x00000000 (b/s 0x00000000)
+ counter_ctrl         : 0x00000000 (b/s 0x00000000)
+PCI Internal Registers :
+ pci_cmd              : 0x01800000 (b/s 0x00008001)
+ pci1_cmd             : 0x00000000 (b/s 0x00000000)
+ pci_timeout          : 0x00000000 (b/s 0x00000000)
+ pci1_timeout         : 0x00000000 (b/s 0x00000000)
+ pci_ras10_size       : 0xFF0F0000 (b/s 0x00000FFF)
+ pci1_ras10_size      : 0x00000000 (b/s 0x00000000)
+ pci_ras32_size       : 0xFF0F0000 (b/s 0x00000FFF)
+ pci1_ras32_size      : 0x00000000 (b/s 0x00000000)
+ pci_cs20_size        : 0x00000000 (b/s 0x00000000)
+ pci1_cs20_size       : 0x00000000 (b/s 0x00000000)
+ pci_cs3_boot_size    : 0x00000000 (b/s 0x00000000)
+ pci1_cs3_boot_size   : 0x00000000 (b/s 0x00000000)
+ pci0_prefetch_burst_ : 0x00000000 (b/s 0x00000000)
+ pci1_prefetch_burst_ : 0x00000000 (b/s 0x00000000)
+ pci0_ras10_remap     : 0x00000000 (b/s 0x00000000)
+ pci1_ras10_remap     : 0x00000000 (b/s 0x00000000)
+ pci0_ras32_remap     : 0x00000000 (b/s 0x00000000)
+ pci1_ras32_remap     : 0x00000000 (b/s 0x00000000)
+ pci0_cs20_remap      : 0x00000000 (b/s 0x00000000)
+ pci1_cs20_remap      : 0x00000000 (b/s 0x00000000)
+ pci0_cs3_boot_remap  : 0x00000000 (b/s 0x00000000)
+ pci1_cs3_boot_remap  : 0x00000000 (b/s 0x00000000)
+ pci0_swapped_ras10_r : 0x00000000 (b/s 0x00000000)
+ pci1_swapped_ras10_r : 0x00000000 (b/s 0x00000000)
+ pci0_swapped_ras32_r : 0x00000000 (b/s 0x00000000)
+ pci1_swapped_ras32_r : 0x00000000 (b/s 0x00000000)
+ pci0_swapped_cs3_boo : 0x00000000 (b/s 0x00000000)
+ pci1_swapped_cs3_boo : 0x00000000 (b/s 0x00000000)
+ pci0_base_addr_regs_ : 0x00000000 (b/s 0x00000000)
+Interrupt Control :
+ pci_int_cause        : 0x00000000 (b/s 0x00000000)
+ pci_high_int_cause   : 0x00000000 (b/s 0x00000000)
+ pci_cpu_mask         : 0xF00F0000 (b/s 0x00000FF0)
+ pci_high_cpu_mask    : 0x00000000 (b/s 0x00000000)
+ pci_pci_mask         : 0x0ED01F00 (b/s 0x001FD00E)
+ pci0_high_pci_mask   : 0x00D01D00 (b/s 0x001DD000)
+ pci1_int_cause_mask  : 0x00000000 (b/s 0x00000000)
+ pci1_high_int_cause_ : 0x00000000 (b/s 0x00000000)
+ pci_serr_mask        : 0x00000000 (b/s 0x00000000)
+ pci1_serr_mask       : 0x00000000 (b/s 0x00000000)
+ pci0_int_select      : 0x00000000 (b/s 0x00000000)
+ pci1_int_select      : 0x00000000 (b/s 0x00000000)
+ cpu_int_select       : 0x00000000 (b/s 0x00000000)
+ECC information :
+ ecc_err_address      : 0x00000000 (b/s 0x00000000)
+ ecc_err_data_high    : 0x00000000 (b/s 0x00000000)
+ ecc_err_data_low     : 0x00000000 (b/s 0x00000000)
+ ecc_bytes_from_mem   : 0x00000000 (b/s 0x00000000)
+ ecc_calculation      : 0x00000000 (b/s 0x00000000)
+ Single bit ECC count : 0
+
+Parity detections on PCI1: 0
+
+
+------------------ show service-module ------------------
+
+
+
+------------------ show controllers t1 ------------------
+
+
+
+------------------ show controllers e1 ------------------
+
+
+
+------------------ show controllers j1 ------------------
+
+
+
+------------------ show ip nbar version ------------------
+
+
+
+NBAR software version:  4
+
+1   base                 Mv: 2
+2   ftp                  Mv: 2
+3   http                 Mv: 9
+4   static               Mv: 6
+5   tftp                 Mv: 1
+6   exchange             Mv: 1
+7   vdolive              Mv: 1
+8   sqlnet               Mv: 1
+9   rcmd                 Mv: 1
+10  netshow              Mv: 1
+11  sunrpc               Mv: 2
+12  streamwork           Mv: 1
+13  citrix               Mv: 7
+14  fasttrack            Mv: 2
+15  gnutella             Mv: 2
+16  kazaa2               Mv: 6
+17  custom-protocols     Mv: 1
+18  rtsp                 Mv: 4
+19  rtp                  Mv: 5
+20  mgcp                 Mv: 2
+21  skinny               Mv: 1
+22  h323                 Mv: 1
+23  sip                  Mv: 1
+24  rtcp                 Mv: 2
+25  edonkey              Mv: 2
+26  winmx                Mv: 1
+
+
+{<No.>}<PDLM name> Mv: <PDLM Version>, {Nv: <NBAR Software Version>; <File name>}
+            {Iv: <PDLM Interdependency Name>   - <PDLM Interdependency Version>}
+
+
+------------------ show voice port ------------------
+
+
+
+------------------ show dial-peer voice ------------------
+
+
+
+------------------ show gateway ------------------
+
+
+H.323 ITU-T Version: 4.0   H323 Stack Version: 0.1 
+
+ H.323 service is up
+ This gateway  is not registered to any gatekeeper
+
+Alias list (CLI configured) is empty
+Alias list (last RCF) is empty
+
+
+------------------ show call active voice ------------------
+
+Telephony call-legs: 0
+SIP call-legs: 0
+H323 call-legs: 0
+Call agent controlled call-legs: 0
+SCCP call-legs: 0
+Multicast call-legs: 0
+Total call-legs: 0
+
+
+------------------ show call history voice last 50 ------------------
+
+
+
+------------------ show raw reclaimed ------------------
+
+
+
+------------------ show crypto key mypubkey rsa ------------------
+
+% Key pair was generated at: 01:17:16 UTC Mar 1 2002
+Key name: Accra_main_R1.gns3.local
+ Usage: General Purpose Key
+ Key is not exportable.
+ Key Data:
+  30819F30 0D06092A 864886F7 0D010101 05000381 8D003081 89028181 00AF81FC 
+  C6AEB7DC A0DB28F3 72F61785 940EF1BA 8D1264B6 BF0FE901 13A050C9 000A9B96 
+  D8028239 28748F57 9A9063BE 655FE36A 9392245A DBC6FFC1 4E0A0092 993DB15C 
+  D8890D7D 5A2787F3 3F8E0C77 28CD0152 427DDC88 0CC29D22 2B0B8207 6D50FDAB 
+  B8E1AA23 6DF0A0D5 4DEF412D C92DA9DA 5117CBC7 F8513C76 A8952349 3B020301 0001
+% Key pair was generated at: 00:00:08 UTC Mar 1 2002
+Key name: Accra_main_R1.gns3.local.server
+ Usage: Encryption Key
+ Key is not exportable.
+ Key Data:
+  307C300D 06092A86 4886F70D 01010105 00036B00 30680261 00B7707B 4DAD224D 
+  1C95A6B8 C4E7111A 2C4FC090 35EBFA94 DF01A6A8 FA985EC4 31C084D5 91D8F04A 
+  A2BAFDB5 F8F9DCC7 B965FAB4 6B65B2CE EA212E28 C071AB46 8FAD71FC D4165CA0 
+  A5A70B8C 6BAB722C C5690D3D AA024CE0 2A797768 12612CFF D7020301 0001
+
+------------------ show buffers ------------------
+
+
+Buffer elements:
+     1101 in free list (1119 max allowed)
+     17470 hits, 0 misses, 619 created
+
+Public buffer pools:
+Small buffers, 104 bytes (total 50, permanent 50):
+     49 in free list (20 min, 150 max allowed)
+     7350 hits, 0 misses, 0 trims, 0 created
+     0 failures (0 no memory)
+Middle buffers, 600 bytes (total 34, permanent 25, peak 34 @ 00:18:52):
+     15 in free list (10 min, 150 max allowed)
+     3401 hits, 3 misses, 0 trims, 9 created
+     0 failures (0 no memory)
+Big buffers, 1536 bytes (total 50, permanent 50):
+     50 in free list (5 min, 150 max allowed)
+     872 hits, 0 misses, 0 trims, 0 created
+     0 failures (0 no memory)
+VeryBig buffers, 4520 bytes (total 10, permanent 10):
+     10 in free list (0 min, 100 max allowed)
+     0 hits, 0 misses, 0 trims, 0 created
+     0 failures (0 no memory)
+Large buffers, 5024 bytes (total 0, permanent 0):
+     0 in free list (0 min, 10 max allowed)
+     0 hits, 0 misses, 0 trims, 0 created
+     0 failures (0 no memory)
+Huge buffers, 18024 bytes (total 0, permanent 0):
+     0 in free list (0 min, 4 max allowed)
+     0 hits, 0 misses, 0 trims, 0 created
+     0 failures (0 no memory)
+
+Interface buffer pools:
+Syslog ED Pool buffers, 600 bytes (total 150, permanent 150):
+     139 in free list (150 min, 150 max allowed)
+     13 hits, 0 misses
+CD2430 I/O buffers, 1536 bytes (total 0, permanent 0):
+     0 in free list (0 min, 0 max allowed)
+     0 hits, 0 fallbacks
+IPC buffers, 4096 bytes (total 2, permanent 2):
+     2 in free list (1 min, 8 max allowed)
+     0 hits, 0 fallbacks, 0 trims, 0 created
+     0 failures (0 no memory)
+
+Header pools:
+Header buffers, 0 bytes (total 768, permanent 768):
+     256 in free list (128 min, 1024 max allowed)
+     512 hits, 0 misses, 0 trims, 0 created
+     0 failures (0 no memory)
+     512 max cache size, 512 in cache
+     0 hits in cache, 0 misses in cache
+
+Particle Clones:
+     1024 clones, 0 hits, 0 misses
+
+Public particle pools:
+F/S buffers, 256 bytes (total 768, permanent 768):
+     256 in free list (128 min, 1024 max allowed)
+     512 hits, 0 misses, 0 trims, 0 created
+     0 failures (0 no memory)
+     512 max cache size, 512 in cache
+     0 hits in cache, 0 misses in cache
+Normal buffers, 1548 bytes (total 768, permanent 768):
+     768 in free list (128 min, 1024 max allowed)
+     0 hits, 0 misses, 0 trims, 0 created
+     0 failures (0 no memory)
+
+Private particle pools:
+IDS SM buffers, 240 bytes (total 128, permanent 128):
+     0 in free list (0 min, 128 max allowed)
+     128 hits, 0 fallbacks
+     128 max cache size, 128 in cache
+     0 hits in cache, 0 misses in cache
+FastEthernet0/0 buffers, 1552 bytes (total 512, permanent 512):
+     0 in free list (0 min, 512 max allowed)
+     512 hits, 0 fallbacks
+     512 max cache size, 256 in cache
+     6977 hits in cache, 0 misses in cache
+FastEthernet0/1 buffers, 1552 bytes (total 512, permanent 512):
+     0 in free list (0 min, 512 max allowed)
+     512 hits, 0 fallbacks
+     512 max cache size, 256 in cache
+     256 hits in cache, 0 misses in cache
+
+
+
+------------------ show inventory ------------------
+
+NAME: "3745 chassis", DESCR: "3745 chassis"
+PID:                   , VID: 2.0, SN: FTX0945W0MY
+
+NAME: "c3745 Motherboard with Fast Ethernet", DESCR: "c3745 Motherboard with Fast Ethernet"
+PID: C3745-2FE         , VID: 2.0, SN: XXXXXXXXXXX
+
+
+
+------------------ Mempool statistics ------------------
+
+
+                Head    Total(b)     Used(b)     Free(b)   Lowest(b)  Largest(b)
+Processor   64ED9B20   173171936    14589192   158582744   154178252   154095428
+      I/O   4F400000    12582912     4124648     8458264     8458264     8458236
+
+-------------- Top 100 allocator pc summary -----------
+
+
+Allocator PC Summary for: Processor
+
+    PC          Total   Count  Name
+0x60AA9F44    1822128     214  Process Stack
+0x604B1BA8     983700    1093  *Packet Header*
+0x622CF3AC     523812      48  TCL Chunks
+0x600131E8     425476       6  MallocLite
+0x623CB9FC     395484      11  pak subblock chunk
+0x623CAAAC     384640      32  TW Buckets
+0x627EE1B4     208144       1  epa crypto blk
+0x6027332C     155692       1  Init
+0x623AC878     153488     212  Process
+0x623B4EEC     153316     746  Init
+0x6153EA98     133212       4  CEF: 1 path chunk pool
+0x600C5E20     131176       2  IPC Message He
+0x6154FF18     131124       1  Init
+0x604B1BF4     121200     150  *Packet Data*
+0x6225BEDC     120052       1  MPLS Event log
+0x62CCB5C0     118808      18  IPv6 routing table
+0x604DCE30      99144      36  Normal
+0x624DA3F4      98460       3  L2TP Hash Table
+0x6167ACB0      98356       1  Init
+0x622CF2D4      97384      17  TCL Chunks
+0x604DCD9C      96168      15  Normal
+0x60D16508      91252       1  Init
+0x6123F3BC      89680       4  Init
+0x60C101C0      88736    1163  Init
+0x622CF34C      83164      12  TclCreateExecEnv
+0x61896FB8      82580       1  Init
+0x623B8A9C      80208       4  RMI-RO_RU Chun
+0x621CE8A0      77252       1  Spanning Tree Opt Port Block
+0x600D66FC      69684       1  Init
+0x623B3FE8      68004      33  Reg Function 1
+0x60E1CE44      66476       2  CEF: Adjacency chunk
+0x61550944      66412       2  CEF: loadinfo chunk
+0x624CE85C      66300       1  L2F: l2f_tunneltype chunk
+0x603732FC      66272       2  CDAPI Msg Chunk
+0x628EDFF0      66140       2  FW sis
+0x6009242C      65980       2  IP mtrie node
+0x60021D84      65588       1  Memory RO RU Chunks
+0x60021EC8      65588       1  Memory RO RU Index Chunks
+0x60AA44BC      65588       1  CPU RO RU Chunks
+0x604CD0E8      65588       1  Buffer RO RU Chunks
+0x604CD114      65588       1  Buffer RU Notify Chunks
+0x62415A28      65588       1  eddri_self_event
+0x604DCBC8      65588       1  Clones
+0x604CCE5C      65588       1  Buffer Display Chunks
+0x6124D148      65588       1  Parseinfo Blocks
+0x600C5DA4      65588       1  IPC Message Header Cache
+0x604E6108      65588       1  IDB List Element Chunks
+0x61309864      65588       1  ddb counters struct
+0x600CD5D4      65588       1  DFS stream buffer
+0x600CD620      65588       1  PFS inode table
+0x6081F914      65588       1  Mat Addr Tbl Chunk
+0x623CA2D4      65588       1  Event Manager Event Elements
+0x624C254C      65588       1  VPDN msg chunks
+0x624C63AC      65588       1  VPDN mgr call chunk
+0x624C63E0      65588       1  VPDN mgr mgd timer chunk
+0x624C1AB0      65588       1  VPDN call req chunk
+0x624BE4F0      65588       1  VPDN user info chunks
+0x624F7DD0      65588       1  l2tun session hdl chunk
+0x624F82B8      65588       1  l2tun_session_db entries
+0x624EC3C0      65588       1  L2TP: l2tp_tunneltype chunk
+0x624EC3F8      65588       1  L2TP: l2tp_sessiontype chunk
+0x624EC454      65588       1  L2TP mgd timer chunk
+0x61980074      65588       1  IP RDB Chunk
+0x619810B0      65588       1  IP single NDB entry
+0x619810DC      65588       1  IP subnet NDB entry
+0x619A73B4      65588       1  IP Static Route Chunk
+0x62925B10      65588       1  RE column chunk block
+0x62925BF4      65588       1  RE column chun
+0x6141E054      65588       1  DSS Chunk
+0x61E01730      65588       1  OER BR Trace message Chunk
+0x624CE894      65588       1  L2F: l2f_sessiontype chunk
+0x629C7258      65588       1  MIPV6 BCE Chunk
+0x61E05510      65588       1  OER Prefix Chunk
+0x61E05540      65588       1  OER Policy Ref Chunk
+0x61E05570      65588       1  OER Prefix Exit Ref Chunk
+0x61E055A0      65588       1  OER List Element Chunk
+0x61E05600      65588       1  OER Prefix Active History Chunk
+0x61E3C008      65588       1  OER trace exit Chunk
+0x61E3C03C      65588       1  OER traceroute result Chunk
+0x627F9D54      65588       1  Crypto IKMP kekm
+0x6283B7C4      65588       1  Crypto Delete Manager
+0x611C8084      65588       1  AAA DB Chunk
+0x6202FCEC      65108       1  IP SLA Monitor jitter checksum buffer
+0x623A606C      60312       6  List Elements
+0x6125248C      60132     780  Parser Linkage
+0x600D6710      58420       1  Init
+0x60486D20      56052       1  Init
+0x623B4F7C      55404      27  Reg Function 1
+0x61287B98      49204       1  SSH Process
+0x623AF644      41804     212  Process Events
+0x62CC998C      41752      30  Init
+0x621A2A68      41248       4  Init
+0x623AF03C      34072      11  Watched Semaph
+0x61ED7C54      33844       1  QOS_MODULE_MAIN
+0x620EFC6C      33680       1  Init
+0x628EE01C      33568       2  FW pre-gen sis
+0x61980E6C      33276       1  IP: Control Block
+0x62CCD1C0      33040      20  CCVPM_HDSPRM
+0x612A11C4      32824       1  Init
+0x6124D1D0      32820       1  Parse Nodes
+
+
+Allocator PC Summary for: I/O
+
+    PC          Total   Count  Name
+0x604DCD9C    1880384       5  Normal
+0x604DCE54    1508800      23  Normal
+0x60663344     524544       2  Init
+0x604B1BF4     188288     146  *Packet Data*
+0x6066339C       8960       8  Init
+0x60663408       8448       4  Init
+0x60271C70       4160       1  Init
+0x6036F35C        960       1  Init
+
+
+------------------ show region ------------------
+
+
+Region Manager:
+
+      Start         End     Size(b)  Class  Media  Name
+ 0x0F400000  0x0FFFFFFF    12582912  Iomem  R/W    iomem:(uncached_iomem_region)
+ 0x4F400000  0x4FFFFFFF    12582912  Iomem  R/W    iomem
+ 0x60000000  0x6F3FFFFF   255852544  Local  R/W    main
+ 0x60008E10  0x62D1FFFF    47280624  IText  R/O    main:text
+ 0x62D20000  0x64A0A41F    30319648  IData  R/W    main:data
+ 0x64A0A420  0x64ED9B1F     5043968  IBss   R/W    main:bss
+ 0x64ED9B20  0x6F3FFFFF   173171936  Local  R/W    main:heap
+ 0x80000000  0x8F3FFFFF   255852544  Local  R/W    main:(main_k0)
+ 0xA0000000  0xAF3FFFFF   255852544  Local  R/W    main:(main_k1)
+
+
+Free Region Manager:
+
+      Start         End     Size(b)  Class  Media  Name
+
+
+
+------------------ show crypto ipsec client ezvpn ------------------
+
+
+Easy VPN Remote Phase: 4
+
+------------------ show ip nat statistics ------------------
+
+
+
+------------------ show ip nat translations ------------------
+
+
+
+------------------ show crypto map ------------------
+
+No crypto maps found.
+
+
+------------------ show access-list ------------------
+
+
+
+------------------ show crypto isakmp policy ------------------
+
+
+
+Global IKE policy
+Default protection suite
+	encryption algorithm:	DES - Data Encryption Standard (56 bit keys).
+	hash algorithm:		Secure Hash Standard
+	authentication method:	Rivest-Shamir-Adleman Signature
+	Diffie-Hellman group:	#1 (768 bit)
+	lifetime:		86400 seconds, no volume limit
+
+------------------ show crypto ipsec transform ------------------
+
+
+
+
+------------------ show crypto ipsec profile ------------------
+
+
+
+------------------ show crypto isakmp sa ------------------
+
+
+dst             src             state          conn-id slot status
+
+
+------------------ show crypto engine connection active ------------------
+
+
+
+  ID Interface            IP-Address      State  Algorithm           Encrypt  Decrypt
+
+
+------------------ show crypto ipsec sa ------------------
+
+
+No SAs found
+
